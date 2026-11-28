@@ -142,6 +142,12 @@ membuat POI baru butuh posisi (yaw/pitch) yang belum kita punya.
   `rm -rf public/Vista/media`, output `public/Vista`, binding R2 `MEDIA_BUCKET` -> bucket `kijb-v2`.
   Tile `media/` disajikan dari R2 (lihat `functions/media`), disinkronkan oleh workflow
   `.github/workflows/sync-media-to-r2.yml`. Domain: `staging.kijbvirtualspace.com`.
+- **Setiap project Pages yang membangun `kijb-v2` butuh salah satu dari dua hal:** (a) binding R2 `MEDIA_BUCKET` ke bucket
+  yang berisi `media/...` (dan build command `rm -rf public/Vista/media`), atau (b) tetap membawa `media/` sebagai file statis
+  (mungkin hanya pada plan yang mengizinkan > 20.000 file). `functions/media` jatuh ke file statis bila binding atau objeknya tidak ada;
+  bila keduanya tidak ada hasilnya 404. Sebelum perbaikan itu, project tanpa binding menjawab **500 untuk semua tile** dan tur
+  macet di layar loading (kasus `3dvista-staging.pages.dev`, 28 Nov 2026).
+- Binding R2 hanya bisa menunjuk bucket di **akun yang sama** dengan project Pages-nya.
 - Produksi `kijbvirtualspace.com` memakai project lain (branch `main`) dan **belum** punya `/team`. Memindahkannya
   adalah pekerjaan terpisah.
 - VPS/Docker (branch `main`): `server.js` melayani `/team/`, tapi **3 PDF besar tidak ada** di disk (hanya di R2/history),

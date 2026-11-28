@@ -28,5 +28,10 @@ export async function onRequestGet(context) {
     }
   }
 
-  return env.ASSETS.fetch(request);
+  const res = await env.ASSETS.fetch(request);
+  // Unknown paths get the main page (200 text/html) from Pages; a PDF link must 404 instead.
+  if ((res.headers.get('content-type') || '').includes('text/html')) {
+    return new Response('Not found', { status: 404 });
+  }
+  return res;
 }
