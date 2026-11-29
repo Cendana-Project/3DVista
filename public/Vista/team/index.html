@@ -4,29 +4,46 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Showcase Inovasi KIJB 2025</title>
-  <meta name="description" content="Daftar inovasi peserta Kompetisi Inovasi Jawa Barat (KIJB) 2025 per kategori.">
+  <meta name="description" content="Inovasi peserta Kompetisi Inovasi Jawa Barat (KIJB) 2025 per kategori.">
   <meta name="robots" content="noindex">
-  <link rel="stylesheet" href="team.css?v=20261128b">
+  <meta name="color-scheme" content="light">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="team.css?v=20261129b">
 </head>
 <body>
-  <div class="app" id="app" aria-live="polite">
-    <header class="topbar">
-      <button type="button" class="icon-btn" id="back" aria-label="Kembali" hidden>
-        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </button>
-      <div class="topbar-text">
-        <p class="eyebrow" id="eyebrow">KIJB 2025</p>
+  <!-- Soft echo of the KIJB key visual (sky circle, green circle, yellow pill). Decorative only. -->
+  <div class="backdrop" aria-hidden="true">
+    <span class="blob blob-sky"></span>
+    <span class="blob blob-green"></span>
+    <span class="blob blob-yellow"></span>
+  </div>
+
+  <div class="app">
+    <header class="topbar glass">
+      <svg class="mark" viewBox="0 0 48 40" width="40" height="34" aria-hidden="true">
+        <rect x="2" y="17" width="30" height="14" rx="7" transform="rotate(-38 17 24)" fill="#FADF4E"/>
+        <circle cx="21" cy="17" r="8.5" fill="#42924E"/>
+        <circle cx="33" cy="8" r="6.5" fill="#53A8DD"/>
+      </svg>
+      <div class="titles">
+        <p class="eyebrow">Kompetisi Inovasi Jabar 2025</p>
         <h1 id="heading">Showcase Inovasi</h1>
       </div>
-      <button type="button" class="icon-btn" id="close" aria-label="Tutup" hidden>
-        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <button type="button" class="close" id="close" aria-label="Tutup" hidden>
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
       </button>
     </header>
-    <main class="content" id="content" tabindex="-1">
+
+    <nav class="tabs" id="tabs" aria-label="Kategori" hidden></nav>
+
+    <main class="content" id="content">
       <p class="status">Memuat…</p>
     </main>
   </div>
+
   <noscript><p class="status">Halaman ini membutuhkan JavaScript.</p></noscript>
-  <script src="team.js?v=20261128b"></script>
+  <script src="team.js?v=20261129b"></script>
 </body>
 </html>

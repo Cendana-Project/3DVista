@@ -87,8 +87,8 @@ function onMessage(e) {
 }
 ```
 
-`?c=<kategori>` membuka kategori langsung (`#/pemda-kota`). Navigasi di dalam halaman (kategori -> daftar -> detail)
-memakai hash (`#/kategori/id`), jadi tombol kembali di halaman bekerja tanpa reload dan tidak butuh rewrite server.
+`?c=<kategori>` menentukan kategori (diisi oleh POI). **Tidak ada tombol kembali dan tidak ada navigasi riwayat** di dalam iframe:
+user berpindah kategori lewat POI podium. Detail tampil di panel kanan (desktop) atau sebagai akordeon di bawah item (HP).
 
 ## Kenapa iframe, bukan alternatifnya
 
@@ -174,7 +174,7 @@ tour._getRootPlayer()['HotspotPanoramaOverlayArea_0A29341B_1B0A_85C1_41A1_9AD768
 ```
 
 Yang layak dicek: X, Esc, klik area gelap menutup; membuka dua kali tidak menumpuk overlay; fokus kembali ke tur;
-halaman nyaman di HP (layar penuh) dan desktop (panel melayang); tombol kembali di halaman bekerja.
+halaman nyaman di HP (layar penuh, akordeon) dan desktop (panel melayang, detail di kanan); tidak ada tombol kembali.
 Lakukan hard refresh karena cache browser menyimpan file statis.
 
 ## Peta file

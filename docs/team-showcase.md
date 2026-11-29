@@ -15,7 +15,7 @@ POI di podium  --klik-->  window.kijbOpenTeam('<kategori>')   (custom.js)
                               v
         overlay layar penuh di atas tur  =  iframe ke  /team/?embed=1&c=<kategori>
                               |
-        daftar inovasi kategori  -->  detail inovasi  -->  (kembali ke daftar / tutup)
+        daftar inovasi kategori itu  +  detail (panel kanan di desktop, akordeon di HP)  -->  tutup
 ```
 
 Overlay ditutup dengan tombol X, Esc, atau klik area gelap. Tur di bawahnya tidak dimuat ulang,
@@ -52,7 +52,7 @@ jadi posisi kamera user tetap sama. Halaman `/team` juga bisa dibuka sendiri (ta
 
 | Field | Wajib | Keterangan |
 |---|---|---|
-| `id` | ya | Slug unik, dipakai di URL (`#/pemda-kota/bogor-smart-health`) |
+| `id` | ya | Slug unik, dipakai di URL (`?c=pemda-kota&i=bogor-smart-health`) |
 | `category` | ya | Salah satu id kategori |
 | `order` | ya | Urutan dalam kategori |
 | `short`, `title` | ya | Nama pendek (judul daftar) dan judul resmi lengkap |
@@ -159,7 +159,7 @@ Ide tahan lama (belum dikerjakan): layani `/files/*` dari R2 seperti `media/` da
 
 - `custom.css` / `custom.js` dirujuk dengan `?v=...` statis di `index.htm` dan `index.html` (di Pages tidak ada
   `server.js` yang menyisipkan versi dinamis). **Naikkan nilai `v` di kedua file itu setiap kali custom.css/js berubah**,
-  kalau tidak pengunjung bisa memakai salinan lama berjam-jam. Versi sekarang: `20261128b`.
+  kalau tidak pengunjung bisa memakai salinan lama berjam-jam. Versi sekarang: `20261129b`.
   Hal yang sama untuk `team.css`, `team.js`, dan `data/inovasi.json` (`?v=` di `team/index.html` dan `team.js`).
 - `script_general.js` / `script_mobile.js` di-cache Cloudflare/browser sampai ~4 jam (`max-age=14400`).
   Setelah ekspor baru di-deploy, sebagian pengunjung baru melihat perilaku baru setelah itu.
@@ -191,7 +191,11 @@ Ide tahan lama (belum dikerjakan): layani `/files/*` dari R2 seperti `media/` da
 - **Overlay iframe, bukan tab baru:** user tetap di tur dan kembali ke posisi yang sama.
 - **JSON statis, bukan membaca Worker `vote-kijb`:** tanpa backend, mudah diedit tim. Judul dan kategori disalin
   dari situs vote; bila daftar peserta di sana berubah, perbarui `inovasi.json` secara manual.
-- **Hash routing (`#/kategori/id`):** jalan di hosting statis mana pun, tautan dalam bisa dibagikan, tombol back browser bekerja.
+- **Tanpa tombol kembali dan tanpa riwayat navigasi (29 Nov):** di dalam tur, kategori dipilih oleh POI podium; user berpindah
+  kategori dengan berjalan ke podium lain, bukan di dalam web view. Detail tampil di samping daftar (desktop) atau sebagai akordeon
+  (HP), jadi tidak ada halaman yang perlu "kembali". Halaman mandiri `/team/` punya tab kategori yang mengganti URL tanpa menambah riwayat.
+- **Tampilan:** biru-keputihan terang dari key visual KIJB (navy `#325F90`, langit `#53A8DD`, hijau `#42924E`, kuning `#FADF4E`),
+  glassmorphism hanya di header dan panel detail, font Plus Jakarta Sans (Google Fonts, jatuh ke font sistem).
 - **Tanpa framework:** satu halaman kecil, tidak perlu build step di Pages.
 - **Halaman terpisah dari engine 3DVista:** popup native tidak ada di `script_mobile.js`, jadi satu halaman web
   memberi pengalaman sama di desktop dan HP.
@@ -211,7 +215,7 @@ Ide tahan lama (belum dikerjakan): layani `/files/*` dari R2 seperti `media/` da
 cd public/Vista && python3 -m http.server 8099      # lalu buka http://127.0.0.1:8099/team/
 ```
 
-- Halaman: `/team/`, `/team/#/pemda-kota`, `/team/#/pemda-kota/bogor-smart-health`, `/team/?c=pemda-kota&embed=1`.
+- Halaman: `/team/`, `/team/?c=pemda-kota`, `/team/?c=pemda-kota&i=bogor-smart-health`, `/team/?c=pemda-kota&embed=1`.
 - Di tur, buka overlay tanpa mengklik POI: jalankan `window.kijbOpenTeam('pemda-kota')` di console.
 - Memicu aksi klik POI sebenarnya: `tour._getRootPlayer()['HotspotPanoramaOverlayArea_0A29341B_1B0A_85C1_41A1_9AD7687FC6E6'].trigger('click')`.
 - Server statis sederhana tidak menjalankan Pages Functions, jadi PDF yang hanya ada di R2 (3 besar) tidak bisa diuji lokal.
