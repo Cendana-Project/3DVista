@@ -42,7 +42,7 @@ Id kategori: `bumn-bumd`, `kementrian-lembaga-pt`, `pemda-kabupaten`, `pemda-kot
 
 Di build yang sudah diekspor, aksi itu tersimpan sebagai string `"click"` pada objek `HotspotPanoramaOverlayArea_...` di
 `public/Vista/script_general.js` dan `script_mobile.js`. **Jangan pernah mengedit kedua file itu setelah ekspor**
-(lihat peringatan di bawah): aksi harus diatur di Studio.
+(lihat peringatan di bawah). Untuk build ini aksi dipasang saat runtime oleh `custom.js` (lihat "Status POI"), atau diatur di Studio.
 
 ### 2. Pembuka overlay (`public/Vista/custom.js`, bagian bawah file)
 
@@ -125,18 +125,38 @@ Skripnya sudah dihapus. Ekspor baru 29 Nov menimpa file itu sehingga hash valid 
 `powershell -ExecutionPolicy Bypass -File scripts\sync-publish.ps1`. Skrip itu memverifikasi `watermark=false` dan `hash_valid=true`.
 `kijbOpenTeam` ada di `custom.js`, yang tidak ikut ditimpa ekspor.
 
-## Yang perlu dikerjakan di sisi Studio
+## Status POI: sudah terpasang saat runtime (tanpa menyentuh berkas skrip tur)
 
-Status sekarang: **0 dari 6** POI podium tersambung ke `/team`.
+Ekspor 29 Nov punya 6 POI "Info Red 01" di `360_Exhibition_01`, semuanya **tanpa aksi klik**. Karena `script_general.js` / `script_mobile.js`
+tidak boleh diedit (hash), aksi dipasang oleh `custom.js` saat tur siap (bagian bawah file):
 
-1. Tambahkan atau ubah POI di tiap podium dengan aksi `window.kijbOpenTeam('<id-kategori>')`. Podium ada di `360_Exhibition_01`,
-   `360_Booth_01`, `360_Booth_02`. POI podium PEMDA KOTA sudah ada di `360_Exhibition_01` (yaw 113.23, pitch 3.43, label "Info Red 01").
-2. Urutan podium dari kiri: BUMN/BUMD, Kementerian/Lembaga/PT, Pemda Kabupaten, Pemda Kota, Pemprov Jabar, SMP/SMA.
-3. Perbesar ikon POI (sekarang hfov 6.56 derajat, kecil di atas layar podium; "Info Red" lain 9.57) agar mudah ditemukan.
-4. Setelah ekspor: `scripts\sync-publish.ps1`, lalu cek file besar sebelum push:
-   `find public -type f -size +25M -not -path 'public/Vista/media/*'` harus kosong (batas Pages 25 MiB per file; ekspor ulang
+```js
+area.bind('click', function () { window.kijbOpenTeam(podium.category); });   // lewat API player
+item.set('hfov', 9.5); item.set('vfov', ...);                                 // ikon POI dibesarkan (default 6.56)
+```
+
+POI dicocokkan lewat **yaw** (toleransi 1,5 derajat), bukan id internal:
+
+| yaw | Podium | id kategori |
+|---|---|---|
+| -144.47 | SMP / SMA SEDERAJAT | `smp-sma-sederajat` |
+| -41.76 | BUMN / BUMD | `bumn-bumd` |
+| 13.14 | KEMENTERIAN / LEMBAGA / PT | `kementrian-lembaga-pt` |
+| 66.87 | PEMDA KABUPATEN | `pemda-kabupaten` |
+| 112.96 | PEMDA KOTA | `pemda-kota` |
+| 170.30 | PEMPROV JABAR | `pemprov-jabar` |
+
+Label kiosk dibaca langsung di tur untuk memastikan pemetaannya. Script mobile punya POI dengan yaw yang sama, jadi kode yang sama berlaku di sana
+(**belum diuji di HP sungguhan**).
+
+Yang perlu dilakukan setelah tiap ekspor ulang:
+1. Jalankan `powershell -ExecutionPolicy Bypass -File scripts\sync-publish.ps1` (memverifikasi `watermark=false`, `hash_valid=true`).
+2. Cek file besar: `find public -type f -size +25M -not -path 'public/Vista/media/*'` harus kosong (batas Pages 25 MiB; ekspor ulang
    dapat mengembalikan PDF/audio asli yang besar, mis. `CTS DECK 1_en.pdf`).
-5. Uji tiap podium membuka kategori yang benar.
+3. Bila POI bergeser, console menulis `[kijb] podium POIs wired: N/6`. Perbarui `PODIUMS` di `custom.js` (cara melihat yaw ada di `team-showcase.md`).
+4. Naikkan `?v=` untuk `custom.js` / `custom.css` di `index.htm` dan `index.html` (sync-publish menyamakan `index.html` dengan versi ekspor).
+
+Mengisi aksi **Execute JS** di Studio tetap boleh sebagai cadangan; bila ada keduanya, `kijbOpenTeam` mengabaikan panggilan kedua.
 
 ## Cara menguji
 

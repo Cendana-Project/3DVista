@@ -29,7 +29,7 @@ jadi posisi kamera user tetap sama. Halaman `/team` juga bisa dibuka sendiri (ta
 | Data 30 inovasi (judul resmi, kategori, urutan) | Selesai, dari `vote.kijbvirtualspace.com` |
 | PDF submisi | 27 dari 30. 24 statis, 3 besar lewat R2 (**belum diunggah**, lihat TODO) |
 | Deskripsi, video YouTube, Instagram, instansi | **Belum ada datanya** (kolom sudah disiapkan, otomatis tersembunyi bila kosong) |
-| POI podium | **0 dari 6** tersambung sejak ekspor baru 29 Nov (sebelumnya 1, lewat patch yang ternyata memunculkan watermark; lihat bagian POI) |
+| POI podium | **6 dari 6** tersambung saat runtime lewat `custom.js` (ekspor 29 Nov punya 6 POI tanpa aksi; berkas skrip tur tidak diedit, jadi hash valid dan tanpa watermark) |
 | Pembuka overlay di tur | Selesai |
 | Deploy ke staging / produksi | Lihat bagian Deploy. Produksi (`kijbvirtualspace.com`) sengaja tidak disentuh |
 
@@ -105,33 +105,39 @@ Token R2 (Object Read & Write, akun Cendana) dibuat di dashboard. **Hapus token 
 > `hash_valid=false` untuk kedua file, dan watermark muncul di staging. Ekspor baru 29 Nov (`4e52e5e9c`) menimpa file itu
 > sehingga hash valid lagi, **sekaligus menghapus sambungan POI ke `/team`**.
 
-Tur punya 11 panorama. Podium kategori ada di `360_Exhibition_01`, `360_Booth_01`, `360_Booth_02`
-(`Gallery_01..06` hanya ruang galeri dengan POI panah dan "Info Red 01" per peserta, belum dipakai di sini).
+Tur punya 11 panorama. Keenam podium kategori ada di **`360_Exhibition_01`** (ekspor 29 Nov punya 6 POI "Info Red 01" di sana,
+semuanya tanpa aksi klik). `Gallery_01..06` hanya ruang galeri dengan POI panah dan "Info Red 01" per peserta, belum dipakai di sini.
 
-Satu-satunya POI podium yang sudah ada (belum bertindak untuk `/team`): "Info Red 01" di `360_Exhibition_01`
-(yaw 113.23, pitch 3.43), podium berlabel **PEMDA KOTA**, area klik `HotspotPanoramaOverlayArea_0A29341B_1B0A_85C1_41A1_9AD7687FC6E6`.
-Aksinya sekarang kembali ke toggle popup lama (`Container_047BEA97...`). Ukurannya kecil (hfov 6.56 derajat, ikon "i" merah di atas
-layar besar podium), sehingga mudah terlewat.
+**Cara kerja sekarang (pengaitan saat runtime, `custom.js` bagian bawah):** `custom.js` menunggu tur siap, mencari overlay di scene
+`360_Exhibition_01`, mencocokkan tiap POI dengan **posisi (yaw)**, lalu memasang handler klik lewat API player
+(`area.bind('click', ...)`) yang memanggil `kijbOpenTeam('<kategori>')`. Ikon POI juga dibesarkan dari 6,56 menjadi 9,5 derajat
+(sebelumnya mudah terlewat di atas layar podium). Cocok dengan aturan `AGENTS.md`: tidak ada edit ke `script_general.js` / `script_mobile.js`.
+Dicocokkan lewat yaw, bukan id internal, karena id berubah bila POI dibuat ulang di Studio.
 
-**Satu-satunya cara yang benar:** atur aksi POI langsung di **3DVista Studio**, lalu ekspor ulang dan jalankan
-`powershell -ExecutionPolicy Bypass -File scripts\sync-publish.ps1` (ia memverifikasi `watermark=false` dan `hash_valid=true`).
-Untuk tiap POI podium, tambahkan aksi **Execute JS**:
+| yaw | Podium (label kiosk, dibaca langsung di tur) | id kategori |
+|---|---|---|
+| -144.47 | SMP / SMA SEDERAJAT | `smp-sma-sederajat` |
+| -41.76 | BUMN / BUMD | `bumn-bumd` |
+| 13.14 | KEMENTERIAN / LEMBAGA / PT | `kementrian-lembaga-pt` |
+| 66.87 | PEMDA KABUPATEN | `pemda-kabupaten` |
+| 112.96 | PEMDA KOTA | `pemda-kota` |
+| 170.30 | PEMPROV JABAR | `pemprov-jabar` |
 
-| Podium | Isi aksi JS |
-|---|---|
-| BUMN / BUMD | `window.kijbOpenTeam('bumn-bumd')` |
-| Kementerian / Lembaga / PT | `window.kijbOpenTeam('kementrian-lembaga-pt')` |
-| Pemda Kabupaten | `window.kijbOpenTeam('pemda-kabupaten')` |
-| Pemda Kota | `window.kijbOpenTeam('pemda-kota')` |
-| Pemprov Jabar | `window.kijbOpenTeam('pemprov-jabar')` |
-| SMP / SMA Sederajat | `window.kijbOpenTeam('smp-sma-sederajat')` |
+(Ejaan `kementrian` mengikuti slug di situs vote.)
 
-Urutan podium dari kiri: BUMN/BUMD, Kementerian/Lembaga/PT, Pemda Kabupaten, Pemda Kota, Pemprov Jabar, SMP/SMA.
-(Ejaan `kementrian` mengikuti slug di situs vote.) `kijbOpenTeam` didefinisikan di `custom.js`, yang tidak ikut ditimpa ekspor.
-Saran: perbesar ikon POI di Studio (misalnya mendekati 9.5 derajat seperti "Info Red" lain) supaya mudah ditemukan.
+**Bila ekspor ulang menggeser POI:** pengaitan memakai toleransi 1,5 derajat dan hanya mencari di `360_Exhibition_01`. Bila ada yang tidak
+ketemu, console menulis `[kijb] podium POIs wired: N/6`. Ubah daftar `PODIUMS` (yaw) di `custom.js`. Untuk melihat yaw saat ini, jalankan di console:
 
-Di `script_mobile.js` POI yang sama ada tetapi kontainer popup lama tidak ada, jadi di HP posisi tegak ia tidak berfungsi.
-Aksi Execute JS di Studio menyelesaikannya, karena tidak bergantung pada kontainer itu.
+```js
+tour.player.getByClassName('Panorama').find(p => p.get('data').label==='360_Exhibition_01').get('overlays')
+  .map(o => { const i=o.get('items')[0]; return [(o.get('data')||{}).label, i.get('yaw'), i.get('pitch')]; })
+```
+
+**Alternatif / tambahan di Studio:** aksi **Execute JS** `window.kijbOpenTeam('<id-kategori>')` pada POI tetap boleh. Bila ada keduanya,
+`kijbOpenTeam` mengabaikan panggilan kedua selama overlay masih terbuka. **Jangan** menambal berkas skrip tur dengan skrip apa pun.
+
+Di `script_mobile.js` POI yang sama ada (overlay API-nya identik), jadi pengaitan ini berlaku juga di HP posisi tegak.
+**Belum diuji di HP sungguhan**; yang diuji adalah desktop.
 
 ## Batas ukuran file Pages (25 MiB) dan ekspor ulang
 

@@ -205,3 +205,103 @@
 
   window.kijbCloseTeam = close;
 })();
+
+/**
+ * Podium POIs -> Showcase Inovasi overlay (runtime wiring).
+ *
+ * The six "Info Red 01" POIs in scene 360_Exhibition_01 have no click action in the export.
+ * script_general.js / script_mobile.js must NEVER be edited after an export (their SHA-256 hash is
+ * validated; a change forces the Academic watermark, see AGENTS.md). So instead of patching those
+ * files we attach the click handlers at runtime through the player API, from this file.
+ *
+ * POIs are matched by position (yaw), not by internal ids, because ids change when POIs are
+ * recreated in Studio. The podium for each yaw was read from the kiosk label in the tour.
+ * If the actions are later set in Studio (Execute JS: window.kijbOpenTeam('<id>')), both fire;
+ * kijbOpenTeam ignores a second call while the overlay is already open.
+ *
+ * Also enlarges the POI icon (default 6.56 x 7.04 degrees is easy to miss on the podium screen).
+ * Details: docs/team-showcase.md
+ */
+(function () {
+  'use strict';
+
+  var SCENE = '360_Exhibition_01';
+  var YAW_TOLERANCE = 1.5;      // degrees
+  var ICON_HFOV = 9.5;          // degrees; vfov follows the original aspect ratio
+  var POLL_MS = 500;
+  var GIVE_UP_MS = 180000;
+
+  var PODIUMS = [
+    { yaw: -144.47, category: 'smp-sma-sederajat' },
+    { yaw: -41.76, category: 'bumn-bumd' },
+    { yaw: 13.14, category: 'kementrian-lembaga-pt' },
+    { yaw: 66.87, category: 'pemda-kabupaten' },
+    { yaw: 112.96, category: 'pemda-kota' },
+    { yaw: 170.3, category: 'pemprov-jabar' }
+  ];
+
+  function sceneOverlays() {
+    var tour = window.tour;
+    if (!tour || !tour.player || typeof tour.player.getByClassName !== 'function') return null;
+    var panoramas = tour.player.getByClassName('Panorama') || [];
+    for (var i = 0; i < panoramas.length; i++) {
+      try {
+        if ((panoramas[i].get('data') || {}).label === SCENE) return panoramas[i].get('overlays') || [];
+      } catch (e) { /* skip */ }
+    }
+    return null;
+  }
+
+  function wireOnce() {
+    var overlays = sceneOverlays();
+    if (!overlays || !overlays.length) return 0;
+    var wired = 0;
+    PODIUMS.forEach(function (podium) {
+      for (var i = 0; i < overlays.length; i++) {
+        var item, area;
+        try {
+          item = (overlays[i].get('items') || [])[0];
+          area = (overlays[i].get('areas') || [])[0];
+          if (!item || !area || Math.abs(item.get('yaw') - podium.yaw) > YAW_TOLERANCE) continue;
+        } catch (e) { continue; }
+        if (!area.__kijbTeam) {
+          area.__kijbTeam = true;
+          area.bind('click', function () {
+            if (typeof window.kijbOpenTeam === 'function') window.kijbOpenTeam(podium.category);
+          });
+          try {
+            var h = item.get('hfov'), v = item.get('vfov');
+            if (h && v && h < ICON_HFOV) {
+              item.set('vfov', v * ICON_HFOV / h);
+              item.set('hfov', ICON_HFOV);
+            }
+          } catch (e) { /* keep the original size */ }
+        }
+        wired++;
+        break;
+      }
+    });
+    return wired;
+  }
+
+  function start() {
+    var waited = 0;
+    var timer = window.setInterval(function () {
+      waited += POLL_MS;
+      var wired = 0;
+      try { wired = wireOnce(); } catch (e) { /* tour not ready yet */ }
+      if (wired === PODIUMS.length) {
+        window.clearInterval(timer);
+      } else if (waited >= GIVE_UP_MS) {
+        window.clearInterval(timer);
+        if (window.console) console.warn('[kijb] podium POIs wired: ' + wired + '/' + PODIUMS.length + ' (scene ' + SCENE + ')');
+      }
+    }, POLL_MS);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start);
+  } else {
+    start();
+  }
+})();
