@@ -112,6 +112,14 @@ pdfjs-document-properties-size-kb = { NUMBER($kb, maximumSignificantDigits: 3) }
 #   $mb (Number) - the PDF file size in megabytes
 #   $b (Number) - the PDF file size in bytes
 pdfjs-document-properties-size-mb = { NUMBER($mb, maximumSignificantDigits: 3) } МБ ({ $b } байтаў)
+# Variables:
+#   $size_kb (Number) - the PDF file size in kilobytes
+#   $size_b (Number) - the PDF file size in bytes
+pdfjs-document-properties-kb = { $size_kb } КБ ({ $size_b } байт)
+# Variables:
+#   $size_mb (Number) - the PDF file size in megabytes
+#   $size_b (Number) - the PDF file size in bytes
+pdfjs-document-properties-mb = { $size_mb } МБ ({ $size_b } байт)
 pdfjs-document-properties-title = Загаловак:
 pdfjs-document-properties-author = Аўтар:
 pdfjs-document-properties-subject = Тэма:
@@ -121,6 +129,10 @@ pdfjs-document-properties-modification-date = Дата змянення:
 # Variables:
 #   $dateObj (Date) - the creation/modification date and time of the PDF file
 pdfjs-document-properties-date-time-string = { DATETIME($dateObj, dateStyle: "short", timeStyle: "medium") }
+# Variables:
+#   $date (Date) - the creation/modification date of the PDF file
+#   $time (Time) - the creation/modification time of the PDF file
+pdfjs-document-properties-date-string = { $date }, { $time }
 pdfjs-document-properties-creator = Стваральнік:
 pdfjs-document-properties-producer = Вырабнік PDF:
 pdfjs-document-properties-version = Версія PDF:
@@ -265,6 +277,10 @@ pdfjs-rendering-error = Здарылася памылка падчас адлю�
 
 ## Annotations
 
+# Variables:
+#   $date (Date) - the modification date of the annotation
+#   $time (Time) - the modification time of the annotation
+pdfjs-annotation-date-string = { $date }, { $time }
 # .alt: This is used as a tooltip.
 # Variables:
 #   $type (String) - an annotation type from a list defined in the PDF spec
@@ -288,13 +304,9 @@ pdfjs-web-fonts-disabled = Шрыфты Сеціва забаронены: не�
 
 pdfjs-editor-free-text-button =
     .title = Тэкст
-pdfjs-editor-color-picker-free-text-input =
-    .title = Змяніць колер тэксту
 pdfjs-editor-free-text-button-label = Тэкст
 pdfjs-editor-ink-button =
     .title = Маляваць
-pdfjs-editor-color-picker-ink-input =
-    .title = Змяніць колер малюнка
 pdfjs-editor-ink-button-label = Маляваць
 pdfjs-editor-stamp-button =
     .title = Дадаць або змяніць выявы
@@ -306,14 +318,6 @@ pdfjs-highlight-floating-button1 =
     .title = Падфарбаваць
     .aria-label = Падфарбаваць
 pdfjs-highlight-floating-button-label = Падфарбаваць
-pdfjs-comment-floating-button =
-    .title = Каментаваць
-    .aria-label = Каментаваць
-pdfjs-comment-floating-button-label = Каментаваць
-pdfjs-editor-comment-button =
-    .title = Каментарый
-    .aria-label = Каментарый
-pdfjs-editor-comment-button-label = Каментарый
 pdfjs-editor-signature-button =
     .title = Дадаць подпіс
 pdfjs-editor-signature-button-label = Дадаць подпіс
@@ -376,28 +380,20 @@ pdfjs-editor-add-saved-signature-button =
 pdfjs-free-text2 =
     .aria-label = Тэкставы рэдактар
     .default-content = Пачніце ўводзіць…
-# Used to show how many comments are present in the pdf file.
-# Variables:
-#   $count (Number) - the number of comments.
-pdfjs-editor-comments-sidebar-title =
-    { $count ->
-        [one] Каментарый
-        [few] Каментарыі
-       *[many] Каментарыі
-    }
-pdfjs-editor-comments-sidebar-close-button =
-    .title = Закрыць бакавую панэль
-    .aria-label = Закрыць бакавую панэль
-pdfjs-editor-comments-sidebar-close-button-label = Закрыць бакавую панэль
-# Instructional copy to add a comment by selecting text or an annotations.
-pdfjs-editor-comments-sidebar-no-comments1 = Бачыце штосьці вартае ўвагі? Вылучыце і пакіньце каментарый.
-pdfjs-editor-comments-sidebar-no-comments-link = Падрабязней
+pdfjs-free-text =
+    .aria-label = Тэкставы рэдактар
+pdfjs-free-text-default-content = Пачніце набор тэксту…
+pdfjs-ink =
+    .aria-label = Графічны рэдактар
+pdfjs-ink-canvas =
+    .aria-label = Выява, створаная карыстальнікам
 
 ## Alt-text dialog
 
 pdfjs-editor-alt-text-button-label = Альтэрнатыўны тэкст
 pdfjs-editor-alt-text-edit-button =
     .aria-label = Змяніць альтэрнатыўны тэкст
+pdfjs-editor-alt-text-edit-button-label = Змяніць альтэрнатыўны тэкст
 pdfjs-editor-alt-text-dialog-label = Выберыце варыянт
 pdfjs-editor-alt-text-dialog-description = Альтэрнатыўны тэкст дапамагае, калі людзі не бачаць выяву або калі яна не загружаецца.
 pdfjs-editor-alt-text-add-description-label = Дадаць апісанне
@@ -417,6 +413,14 @@ pdfjs-editor-alt-text-button =
 ## Editor resizers
 ## This is used in an aria label to help to understand the role of the resizer.
 
+pdfjs-editor-resizer-label-top-left = Верхні левы кут — змяніць памер
+pdfjs-editor-resizer-label-top-middle = Уверсе пасярэдзіне — змяніць памер
+pdfjs-editor-resizer-label-top-right = Верхні правы кут — змяніць памер
+pdfjs-editor-resizer-label-middle-right = Пасярэдзіне справа — змяніць памер
+pdfjs-editor-resizer-label-bottom-right = Правы ніжні кут — змяніць памер
+pdfjs-editor-resizer-label-bottom-middle = Пасярэдзіне ўнізе — змяніць памер
+pdfjs-editor-resizer-label-bottom-left = Левы ніжні кут — змяніць памер
+pdfjs-editor-resizer-label-middle-left = Пасярэдзіне злева — змяніць памер
 pdfjs-editor-resizer-top-left =
     .aria-label = Верхні левы кут — змяніць памер
 pdfjs-editor-resizer-top-middle =
@@ -522,14 +526,6 @@ pdfjs-editor-alt-text-settings-show-dialog-button-label = Адразу пака�
 pdfjs-editor-alt-text-settings-show-dialog-description = Дапамагае пераканацца, што ўсе вашы выявы маюць альтэрнатыўны тэкст.
 pdfjs-editor-alt-text-settings-close-button = Закрыць
 
-## Accessibility labels (announced by screen readers) for objects added to the editor.
-
-pdfjs-editor-highlight-added-alert = Вылучэнне дададзена
-pdfjs-editor-freetext-added-alert = Тэкст дададзены
-pdfjs-editor-ink-added-alert = Малюнак дададзены
-pdfjs-editor-stamp-added-alert = Выява дададзена
-pdfjs-editor-signature-added-alert = Подпіс дададзены
-
 ## "Annotations removed" bar
 
 pdfjs-editor-undo-bar-message-highlight = Падсвятленне выдалена
@@ -599,8 +595,6 @@ pdfjs-editor-add-signature-save-checkbox = Захаваць подпіс
 pdfjs-editor-add-signature-save-warning-message = Вы дасягнулі ліміту ў 5 захаваных подпісаў. Выдаліце адзін, каб захаваць іншы.
 pdfjs-editor-add-signature-image-upload-error-title = Не ўдалося загрузіць выяву
 pdfjs-editor-add-signature-image-upload-error-description = Праверце падключэнне да сеткі ці паспрабуйце іншую выяву.
-pdfjs-editor-add-signature-image-no-data-error-title = Не ўдалося пераўтварыць гэту выяву ў подпіс
-pdfjs-editor-add-signature-image-no-data-error-description = Калі ласка, паспрабуйце зацягнуць іншую выяву.
 pdfjs-editor-add-signature-error-close-button = Закрыць
 
 ## Dialog buttons
@@ -608,36 +602,6 @@ pdfjs-editor-add-signature-error-close-button = Закрыць
 pdfjs-editor-add-signature-cancel-button = Скасаваць
 pdfjs-editor-add-signature-add-button = Дадаць
 pdfjs-editor-edit-signature-update-button = Абнавіць
-
-## Comment popup
-
-pdfjs-editor-edit-comment-popup-button-label = Змяніць каментарый
-pdfjs-editor-edit-comment-popup-button =
-    .title = Змяніць каментарый
-pdfjs-editor-delete-comment-popup-button-label = Выдаліць каментарый
-pdfjs-editor-delete-comment-popup-button =
-    .title = Выдаліць каментарый
-pdfjs-show-comment-button =
-    .title = Паказаць каментарый
-
-##  Edit a comment dialog
-
-# An existing comment is edited
-pdfjs-editor-edit-comment-dialog-title-when-editing = Змяніць каментарый
-pdfjs-editor-edit-comment-dialog-save-button-when-editing = Абнавіць
-# No existing comment
-pdfjs-editor-edit-comment-dialog-title-when-adding = Дадаць каментарый
-pdfjs-editor-edit-comment-dialog-save-button-when-adding = Дадаць
-pdfjs-editor-edit-comment-dialog-text-input =
-    .placeholder = Пачніце набор тэксту…
-pdfjs-editor-edit-comment-dialog-cancel-button = Скасаваць
-
-## Edit a comment button in the editor toolbar
-
-pdfjs-editor-edit-comment-button =
-    .title = Змяніць каментарый
-pdfjs-editor-add-comment-button =
-    .title = Дадаць каментарый
 
 ## Main menu for adding/removing signatures
 

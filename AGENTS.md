@@ -1,33 +1,29 @@
-# Project Rules for AI Agents
+# Workspace Rules — 3DVista Publish & Watermark Prevention
 
-Read and follow these rules before modifying, committing, or deploying files in this repository.
+## 1. Jangan Pernah Mengubah `script_general.js` atau `script_mobile.js` Setelah Export
+- Mulai TDV Player **`0.2380`**, `public/Vista/lib/tdvplayer.js` menjalankan verifikasi integritas (`tdv/player/parser/Sign.validate`) menggunakan SHA-256 `"hash"` di dalam `script_general.js` dan `script_mobile.js`.
+- Jika `script_general.js` atau `script_mobile.js` diubah 1 karakter pun setelah export dari 3DVista Studio (misalnya patch `"loop":true` atau patch klik POI), validasi `"hash"` akan gagal (`false`) dan player otomatis memaksa `watermark` & `academicWatermark` menjadi `true` sehingga **watermark muncul**.
+- Semua pengaturan seperti **audio loop** atau **aksi JS pada POI** wajib diatur langsung di dalam **3DVista Studio** sebelum publish, bukan di-patch setelah export.
 
-## 1. Audio Looping Must Always Be `true` (NON-NEGOTIABLE)
+## 2. Lokasi File Aktif Server
+- [server.js](server.js) melayani aplikasi dari `public/Vista/` (mounted di `/3DVista` dan `/`).
+- Jika hasil publish dari 3DVista Studio masuk ke root folder (`files/`, `lib/`, `locale/`, `media/`, `skin/`, `index.htm`, `script*.js`, `socialThumbnail.jpg`, `thumbnail.png`), pindahkan seluruhnya ke `public/Vista/` (hapus folder aset lama di `public/Vista/` terlebih dahulu agar tidak tercampur).
 
-- **Rule:** Every audio player object (`Audio`, `MediaAudio`, `PanoramaAudio`, `DirectionalPanoramaAudio`, `PhotoAudio`, `PhotoAlbumAudio`) in the exported 3DVista tour scripts MUST have `"loop":true`.
-- **This applies no matter what:** no matter how the audio is configured in 3DVista Studio, no matter whether `autoplay` is on or off, no matter how many tracks/scenes are added. `"loop":true` is mandatory for every audio object, always.
-- **Why:** In `lib/tdvplayer.js` / `public/Vista/lib/tdvplayer.js`, the player defaults `loop` to `false` (`this.get("loop",!1)`). Re-publishing or adding/editing scenes in 3DVista Studio overwrites these script files and drops `"loop":true` or writes `"loop":false`. Nobody will notice until the tour is deployed and the music stops after one play.
-- **Target files:**
-  - `public/Vista/script_general.js`
-  - `public/Vista/script_mobile.js`
-  - `script_general.js` (root export copy)
-  - `script_mobile.js` (root export copy)
-- **Required Agent Action — run this BEFORE any commit/push that touches the above files or `public/Vista/`:**
-  ```bash
-  python scripts/patch-audio-loop.py --check
-  ```
-  - Exit code `0` = every audio object already has `"loop":true` → proceed.
-  - Exit code `1` = something dropped or reset the loop flag → restore it immediately:
-    ```bash
-    python scripts/patch-audio-loop.py
-    ```
-    then re-run `--check` to confirm it passes, and include the restored `"loop":true` in the commit.
-- **Never** leave an audio object without `"loop":true`, and never "helpfully" set it to `false` — not even for a one-off request — unless the user explicitly asks to disable looping for that specific object, in which case warn them first.
-- The patch script is idempotent (safe to run repeatedly) and only writes when a change is actually needed.
+## 3. Langkah Setelah Publish Ulang dari 3DVista Studio
+Jalankan script berikut dari root workspace:
 
-## 2. Other Post-Export Checks
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\sync-publish.ps1
+```
 
-- After any 3DVista Studio export into `public/Vista/`, also check the podium POI overlay patch:
-  ```bash
-  python scripts/patch-team-poi.py --check
-  ```
+Script tersebut akan:
+1. Memindahkan hasil publish terbaru dari root ke `public/Vista/` (menggantikan aset lama).
+2. Merapikan judul `(Duplicated)` di `public/Vista/index.htm` dan menyamakan `?v=` serta panorama preload di `public/Vista/index.html`.
+3. Memverifikasi `"watermark": false` dan validitas SHA-256 `"hash"` pada `public/Vista/script_general.js` dan `public/Vista/script_mobile.js` **tanpa mengubah kedua file tersebut**.
+
+## 4. Aturan Otomatis untuk AI Agent
+Setiap kali user memberi tahu baru selesai publish 3DVista, meminta update aset 3DVista terbaru, atau terdeteksi ribuan/10k+ perubahan file hasil publish di root (`files/`, `lib/`, `locale/`, `media/`, `skin/`, `index.htm`, `script*.js`) maupun di `public/Vista/`:
+1. **Langsung jalankan** `powershell -ExecutionPolicy Bypass -File scripts\sync-publish.ps1` tanpa bertanya lagi.
+2. **Jangan pernah** menjalankan patch/edit apa pun terhadap `script_general.js` atau `script_mobile.js` (termasuk patch audio loop atau patch POI).
+3. Laporkan output verifikasi `watermark=false` dan `hash_valid=true` setelah selesai.
+4. Setelah verifikasi berhasil (`watermark=false` dan `hash_valid=true`), langsung `git add -A`, `git commit` perubahan, dan `git push` ke branch aktif saat ini.

@@ -112,6 +112,14 @@ pdfjs-document-properties-size-kb = { NUMBER($kb, maximumSignificantDigits: 3) }
 #   $mb (Number) - the PDF file size in megabytes
 #   $b (Number) - the PDF file size in bytes
 pdfjs-document-properties-size-mb = { NUMBER($mb, maximumSignificantDigits: 3) } MB ({ $b } 바이트)
+# Variables:
+#   $size_kb (Number) - the PDF file size in kilobytes
+#   $size_b (Number) - the PDF file size in bytes
+pdfjs-document-properties-kb = { $size_kb } KB ({ $size_b }바이트)
+# Variables:
+#   $size_mb (Number) - the PDF file size in megabytes
+#   $size_b (Number) - the PDF file size in bytes
+pdfjs-document-properties-mb = { $size_mb } MB ({ $size_b }바이트)
 pdfjs-document-properties-title = 제목:
 pdfjs-document-properties-author = 작성자:
 pdfjs-document-properties-subject = 주제:
@@ -121,6 +129,10 @@ pdfjs-document-properties-modification-date = 수정 날짜:
 # Variables:
 #   $dateObj (Date) - the creation/modification date and time of the PDF file
 pdfjs-document-properties-date-time-string = { DATETIME($dateObj, dateStyle: "short", timeStyle: "medium") }
+# Variables:
+#   $date (Date) - the creation/modification date of the PDF file
+#   $time (Time) - the creation/modification time of the PDF file
+pdfjs-document-properties-date-string = { $date }, { $time }
 pdfjs-document-properties-creator = 작성 프로그램:
 pdfjs-document-properties-producer = PDF 변환 소프트웨어:
 pdfjs-document-properties-version = PDF 버전:
@@ -255,6 +267,10 @@ pdfjs-rendering-error = 페이지를 렌더링하는 동안 오류가 발생했�
 
 ## Annotations
 
+# Variables:
+#   $date (Date) - the modification date of the annotation
+#   $time (Time) - the modification time of the annotation
+pdfjs-annotation-date-string = { $date } { $time }
 # .alt: This is used as a tooltip.
 # Variables:
 #   $type (String) - an annotation type from a list defined in the PDF spec
@@ -278,13 +294,9 @@ pdfjs-web-fonts-disabled = 웹 폰트가 비활성화됨: 내장된 PDF 글꼴�
 
 pdfjs-editor-free-text-button =
     .title = 텍스트
-pdfjs-editor-color-picker-free-text-input =
-    .title = 텍스트 색상 변경
 pdfjs-editor-free-text-button-label = 텍스트
 pdfjs-editor-ink-button =
     .title = 그리기
-pdfjs-editor-color-picker-ink-input =
-    .title = 그리기 색상 변경
 pdfjs-editor-ink-button-label = 그리기
 pdfjs-editor-stamp-button =
     .title = 이미지 추가 또는 편집
@@ -296,14 +308,6 @@ pdfjs-highlight-floating-button1 =
     .title = 강조 표시
     .aria-label = 강조 표시
 pdfjs-highlight-floating-button-label = 강조 표시
-pdfjs-comment-floating-button =
-    .title = 주석
-    .aria-label = 주석
-pdfjs-comment-floating-button-label = 주석
-pdfjs-editor-comment-button =
-    .title = 주석
-    .aria-label = 주석
-pdfjs-editor-comment-button-label = 주석
 pdfjs-editor-signature-button =
     .title = 서명 추가
 pdfjs-editor-signature-button-label = 서명 추가
@@ -365,24 +369,21 @@ pdfjs-editor-add-saved-signature-button =
 # .default-content is used as a placeholder in an empty text editor.
 pdfjs-free-text2 =
     .aria-label = 텍스트 편집기
-    .default-content = 입력하세요…
-# Used to show how many comments are present in the pdf file.
-# Variables:
-#   $count (Number) - the number of comments.
-pdfjs-editor-comments-sidebar-title = 주석
-pdfjs-editor-comments-sidebar-close-button =
-    .title = 사이드바 닫기
-    .aria-label = 사이드바 닫기
-pdfjs-editor-comments-sidebar-close-button-label = 사이드바 닫기
-# Instructional copy to add a comment by selecting text or an annotations.
-pdfjs-editor-comments-sidebar-no-comments1 = 눈에 띄는 내용이 있나요? 해당 부분을 강조 표시하고 주석을 남겨주세요.
-pdfjs-editor-comments-sidebar-no-comments-link = 더 알아보기
+    .default-content = 입력을 시작하세요…
+pdfjs-free-text =
+    .aria-label = 텍스트 편집기
+pdfjs-free-text-default-content = 입력하세요…
+pdfjs-ink =
+    .aria-label = 그리기 편집기
+pdfjs-ink-canvas =
+    .aria-label = 사용자 생성 이미지
 
 ## Alt-text dialog
 
 pdfjs-editor-alt-text-button-label = 대체 텍스트
 pdfjs-editor-alt-text-edit-button =
     .aria-label = 대체 텍스트 편집
+pdfjs-editor-alt-text-edit-button-label = 대체 텍스트 편집
 pdfjs-editor-alt-text-dialog-label = 옵션을 선택하세요
 pdfjs-editor-alt-text-dialog-description = 대체 텍스트는 사람들이 이미지를 볼 수 없거나 이미지가 로드되지 않을 때 도움이 됩니다.
 pdfjs-editor-alt-text-add-description-label = 설명 추가
@@ -402,6 +403,14 @@ pdfjs-editor-alt-text-button =
 ## Editor resizers
 ## This is used in an aria label to help to understand the role of the resizer.
 
+pdfjs-editor-resizer-label-top-left = 왼쪽 위 — 크기 조정
+pdfjs-editor-resizer-label-top-middle = 가운데 위 - 크기 조정
+pdfjs-editor-resizer-label-top-right = 오른쪽 위 — 크기 조정
+pdfjs-editor-resizer-label-middle-right = 오른쪽 가운데 — 크기 조정
+pdfjs-editor-resizer-label-bottom-right = 오른쪽 아래 - 크기 조정
+pdfjs-editor-resizer-label-bottom-middle = 가운데 아래 — 크기 조정
+pdfjs-editor-resizer-label-bottom-left = 왼쪽 아래 - 크기 조정
+pdfjs-editor-resizer-label-middle-left = 왼쪽 가운데 — 크기 조정
 pdfjs-editor-resizer-top-left =
     .aria-label = 왼쪽 위 — 크기 조정
 pdfjs-editor-resizer-top-middle =
@@ -507,14 +516,6 @@ pdfjs-editor-alt-text-settings-show-dialog-button-label = 이미지 추가 시 �
 pdfjs-editor-alt-text-settings-show-dialog-description = 모든 이미지에 대체 텍스트가 있는지 확인하는 데 도움이 됩니다.
 pdfjs-editor-alt-text-settings-close-button = 닫기
 
-## Accessibility labels (announced by screen readers) for objects added to the editor.
-
-pdfjs-editor-highlight-added-alert = 강조 표시 추가됨
-pdfjs-editor-freetext-added-alert = 텍스트 추가됨
-pdfjs-editor-ink-added-alert = 그리기 추가됨
-pdfjs-editor-stamp-added-alert = 이미지 추가됨
-pdfjs-editor-signature-added-alert = 서명 추가됨
-
 ## "Annotations removed" bar
 
 pdfjs-editor-undo-bar-message-highlight = 강조 표시 제거됨
@@ -579,8 +580,6 @@ pdfjs-editor-add-signature-save-checkbox = 서명 저장
 pdfjs-editor-add-signature-save-warning-message = 저장된 서명의 한계에 도달했습니다. 더 저장하려면 하나를 제거하세요.
 pdfjs-editor-add-signature-image-upload-error-title = 이미지를 업로드할 수 없음
 pdfjs-editor-add-signature-image-upload-error-description = 네트워크 연결을 확인하거나 다른 이미지로 시도하세요.
-pdfjs-editor-add-signature-image-no-data-error-title = 이 이미지를 서명으로 변환할 수 없음
-pdfjs-editor-add-signature-image-no-data-error-description = 다른 이미지를 업로드 해 주세요.
 pdfjs-editor-add-signature-error-close-button = 닫기
 
 ## Dialog buttons
@@ -588,36 +587,6 @@ pdfjs-editor-add-signature-error-close-button = 닫기
 pdfjs-editor-add-signature-cancel-button = 취소
 pdfjs-editor-add-signature-add-button = 추가
 pdfjs-editor-edit-signature-update-button = 업데이트
-
-## Comment popup
-
-pdfjs-editor-edit-comment-popup-button-label = 주석 편집
-pdfjs-editor-edit-comment-popup-button =
-    .title = 주석 편집
-pdfjs-editor-delete-comment-popup-button-label = 주석 제거
-pdfjs-editor-delete-comment-popup-button =
-    .title = 주석 제거
-pdfjs-show-comment-button =
-    .title = 주석 보기
-
-##  Edit a comment dialog
-
-# An existing comment is edited
-pdfjs-editor-edit-comment-dialog-title-when-editing = 주석 편집
-pdfjs-editor-edit-comment-dialog-save-button-when-editing = 업데이트
-# No existing comment
-pdfjs-editor-edit-comment-dialog-title-when-adding = 주석 추가
-pdfjs-editor-edit-comment-dialog-save-button-when-adding = 추가
-pdfjs-editor-edit-comment-dialog-text-input =
-    .placeholder = 입력하세요…
-pdfjs-editor-edit-comment-dialog-cancel-button = 취소
-
-## Edit a comment button in the editor toolbar
-
-pdfjs-editor-edit-comment-button =
-    .title = 주석 편집
-pdfjs-editor-add-comment-button =
-    .title = 주석 추가
 
 ## Main menu for adding/removing signatures
 

@@ -74,8 +74,11 @@ const staticOptions = {
 
 // Showcase Inovasi (/team). staticOptions disables directory indexes, so serve the page
 // explicitly. The trailing slash matters: team.css, team.js and data/ are relative URLs.
-app.get(['/team', '/3DVista/team'], (req, res) => res.redirect(301, req.path + '/'));
-app.get(['/team/', '/3DVista/team/'], (req, res) => {
+app.get(['/team', '/team/', '/3DVista/team', '/3DVista/team/'], (req, res) => {
+    if (!req.path.endsWith('/')) {
+        const qs = req.originalUrl.includes('?') ? req.originalUrl.slice(req.originalUrl.indexOf('?')) : '';
+        return res.redirect(301, req.path + '/' + qs);
+    }
     res.sendFile(path.join(vistaPath, 'team', 'index.html'));
 });
 
