@@ -193,8 +193,7 @@
         h('span', { class: 'item-body' }, [
           h('span', { class: 'item-title', text: i.short || i.title }),
           i.short && i.short !== i.title ? h('span', { class: 'item-sub', text: i.title }) : null
-        ]),
-        h('span', { class: 'chev' }, [svg(ICON.chev, 18, true)])
+        ])
       ]);
       btn.addEventListener('click', function () { select(i.id); });
       refs.list.appendChild(h('li', { 'data-id': i.id }, [btn]));

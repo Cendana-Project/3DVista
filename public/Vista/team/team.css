@@ -188,12 +188,6 @@ h1 {
   color: var(--muted);
 }
 
-.chev { flex: none; color: var(--muted); transition: transform 0.2s ease; }
-.item[aria-current="true"] .chev { color: var(--navy); }
-@media (max-width: 879px) {
-  .item[aria-current="true"] .chev { transform: rotate(90deg); }
-}
-
 /* ---------- detail (glass panel) ---------- */
 .detail {
   padding: 18px;
