@@ -4,7 +4,7 @@ Untuk engineer yang melanjutkan pekerjaan POI podium di tur KIJB Virtual Space.
 Dokumen ini menjelaskan **mekanismenya**. Status pekerjaan, data, dan TODO lengkap ada di
 [`team-showcase.md`](team-showcase.md).
 
-Branch: `kijb-v2` (commit `48608fd0d` showcase, `b0ef204f4` perapian popup; pastikan sudah di-push sebelum dibuka).
+Branch: `kijb-v2` (commit `48608fd0d` showcase, `b0ef204f4` perapian popup).
 Staging: `https://staging.kijbvirtualspace.com` (project Pages `kijb-staging`).
 
 ## Masalahnya
@@ -40,9 +40,9 @@ Di Studio: pilih POI, Action **Execute JS**, isi `window.kijbOpenTeam('<id-kateg
 Id kategori: `bumn-bumd`, `kementrian-lembaga-pt`, `pemda-kabupaten`, `pemda-kota`, `pemprov-jabar`, `smp-sma-sederajat`
 (ejaan `kementrian` mengikuti slug di situs vote).
 
-Di build yang sudah diekspor, aksi itu tersimpan sebagai string `"click"` pada objek
-`HotspotPanoramaOverlayArea_...` di `public/Vista/script_general.js` dan `script_mobile.js`.
-`scripts/patch-team-poi.py` mengganti string itu secara idempoten (lihat bagian "Patch").
+Di build yang sudah diekspor, aksi itu tersimpan sebagai string `"click"` pada objek `HotspotPanoramaOverlayArea_...` di
+`public/Vista/script_general.js` dan `script_mobile.js`. **Jangan pernah mengedit kedua file itu setelah ekspor**
+(lihat peringatan di bawah): aksi harus diatur di Studio.
 
 ### 2. Pembuka overlay (`public/Vista/custom.js`, bagian bawah file)
 
@@ -111,27 +111,32 @@ memakai hash (`#/kategori/id`), jadi tombol kembali di halaman bekerja tanpa rel
 - **Pages Function.** `functions/team/pdf/[[path]].js` hanya untuk PDF besar dari R2; mekanisme overlay tidak bergantung padanya.
 - **Server statis sederhana** (mis. `python3 -m http.server`) cukup untuk menguji overlay, tapi tidak menjalankan Pages Functions.
 
-## Patch aksi POI di build yang sudah diekspor
+## PERINGATAN: jangan edit `script_general.js` / `script_mobile.js` (watermark Academic)
 
-```bash
-python3 scripts/patch-team-poi.py --check   # lapor saja; keluar dengan kode 1 bila ada yang belum dipatch
-python3 scripts/patch-team-poi.py           # terapkan (idempoten)
-```
+Sejak TDV Player 0.2380, `lib/tdvplayer.js` memverifikasi hash SHA-256 (`"hash"`) di dalam `script_general.js` dan
+`script_mobile.js`. **Satu karakter berubah setelah ekspor = validasi gagal = player memaksa watermark
+"Created by 3dvista Academic" muncul** (berkedip tiap 8 detik). Ini aturan #1 di `AGENTS.md`.
 
-Pemetaan ada di konstanta `POIS` (id area klik -> id kategori). Skrip hanya mengubah aksi POI yang **sudah ada**; ia tidak
-membuat POI baru (butuh yaw/pitch). Saat ini baru **satu** POI tersambung: podium **PEMDA KOTA** di scene `360_Exhibition_01`
-(yaw 113.23, pitch 3.43, area `HotspotPanoramaOverlayArea_0A29341B_1B0A_85C1_41A1_9AD7687FC6E6`).
+Pelajaran dari kejadian nyata (28 Nov 2026): kami sempat mengganti aksi klik POI langsung di kedua file itu dengan skrip. Verifikasi
+(algoritma yang sama dengan `scripts/sync-publish.ps1`) menunjukkan `hash_valid=false` untuk keduanya dan watermark muncul di staging.
+Skripnya sudah dihapus. Ekspor baru 29 Nov menimpa file itu sehingga hash valid lagi, tapi sambungan POI ke `/team` ikut hilang.
 
-**Setiap ekspor ulang dari 3DVista menimpa `script_*.js`.** Cara paling awet: set aksi **Execute JS** langsung di Studio
-untuk keenam POI. Sampai itu dilakukan, jalankan ulang skrip patch setelah tiap ekspor.
+**Satu-satunya cara yang benar:** set aksi **Execute JS** langsung di 3DVista Studio, ekspor, lalu jalankan
+`powershell -ExecutionPolicy Bypass -File scripts\sync-publish.ps1`. Skrip itu memverifikasi `watermark=false` dan `hash_valid=true`.
+`kijbOpenTeam` ada di `custom.js`, yang tidak ikut ditimpa ekspor.
 
 ## Yang perlu dikerjakan di sisi Studio
 
-1. Tambahkan POI di 5 podium lain (BUMN/BUMD, Kementerian/Lembaga/PT, Pemda Kabupaten, Pemprov Jabar, SMP/SMA Sederajat)
-   dengan aksi `window.kijbOpenTeam('<id-kategori>')`. Podium ada di `360_Exhibition_01`, `360_Booth_01`, `360_Booth_02`.
+Status sekarang: **0 dari 6** POI podium tersambung ke `/team`.
+
+1. Tambahkan atau ubah POI di tiap podium dengan aksi `window.kijbOpenTeam('<id-kategori>')`. Podium ada di `360_Exhibition_01`,
+   `360_Booth_01`, `360_Booth_02`. POI podium PEMDA KOTA sudah ada di `360_Exhibition_01` (yaw 113.23, pitch 3.43, label "Info Red 01").
 2. Urutan podium dari kiri: BUMN/BUMD, Kementerian/Lembaga/PT, Pemda Kabupaten, Pemda Kota, Pemprov Jabar, SMP/SMA.
-3. Setelah ekspor, jalankan `python3 scripts/patch-team-poi.py --check` untuk memastikan tidak ada aksi lama yang tersisa,
-   lalu uji tiap podium membuka kategori yang benar.
+3. Perbesar ikon POI (sekarang hfov 6.56 derajat, kecil di atas layar podium; "Info Red" lain 9.57) agar mudah ditemukan.
+4. Setelah ekspor: `scripts\sync-publish.ps1`, lalu cek file besar sebelum push:
+   `find public -type f -size +25M -not -path 'public/Vista/media/*'` harus kosong (batas Pages 25 MiB per file; ekspor ulang
+   dapat mengembalikan PDF/audio asli yang besar, mis. `CTS DECK 1_en.pdf`).
+5. Uji tiap podium membuka kategori yang benar.
 
 ## Cara menguji
 
@@ -159,5 +164,4 @@ Lakukan hard refresh karena cache browser menyimpan file statis.
 | `public/Vista/custom.js` | `kijbOpenTeam` / `kijbCloseTeam` (bagian bawah file) |
 | `public/Vista/custom.css` | Gaya overlay `.kijb-team-overlay` (bagian 5) |
 | `public/Vista/team/` | Halaman: `index.html`, `team.css`, `team.js`, `data/inovasi.json`, `pdf/` |
-| `scripts/patch-team-poi.py` | Mengubah aksi klik POI di `script_general.js` dan `script_mobile.js` |
 | `docs/team-showcase.md` | Status, data, TODO, keputusan desain |

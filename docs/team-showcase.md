@@ -29,7 +29,7 @@ jadi posisi kamera user tetap sama. Halaman `/team` juga bisa dibuka sendiri (ta
 | Data 30 inovasi (judul resmi, kategori, urutan) | Selesai, dari `vote.kijbvirtualspace.com` |
 | PDF submisi | 27 dari 30. 24 statis, 3 besar lewat R2 (**belum diunggah**, lihat TODO) |
 | Deskripsi, video YouTube, Instagram, instansi | **Belum ada datanya** (kolom sudah disiapkan, otomatis tersembunyi bila kosong) |
-| POI podium | **1 dari 6** tersambung (PEMDA KOTA). 5 lainnya belum ada POI-nya |
+| POI podium | **0 dari 6** tersambung sejak ekspor baru 29 Nov (sebelumnya 1, lewat patch yang ternyata memunculkan watermark; lihat bagian POI) |
 | Pembuka overlay di tur | Selesai |
 | Deploy ke staging / produksi | Lihat bagian Deploy. Produksi (`kijbvirtualspace.com`) sengaja tidak disentuh |
 
@@ -43,7 +43,6 @@ jadi posisi kamera user tetap sama. Halaman `/team` juga bisa dibuka sendiri (ta
 | `functions/team/pdf/[[path]].js` | Pages Function: PDF dari R2 dulu, lalu jatuh ke file statis |
 | `public/Vista/custom.js` | `window.kijbOpenTeam(kategori)` dan `kijbCloseTeam()` (bagian bawah file) |
 | `public/Vista/custom.css` | Gaya overlay `.kijb-team-overlay` (bagian 5) |
-| `scripts/patch-team-poi.py` | Mengubah aksi klik POI di `script_general.js` dan `script_mobile.js` (idempoten) |
 | `scripts/upload-team-pdfs-to-r2.sh` | Mengunggah 3 PDF besar dari history git ke R2 |
 | `server.js` | Rute `/team/` untuk jalur VPS/Docker (index direktori dimatikan di sana) |
 
@@ -96,17 +95,27 @@ Token R2 (Object Read & Write, akun Cendana) dibuat di dashboard. **Hapus token 
 
 ## POI di podium
 
+> **ATURAN KERAS: jangan pernah mengubah `script_general.js` atau `script_mobile.js` setelah diekspor dari 3DVista Studio**
+> (lihat `AGENTS.md`). Sejak TDV Player 0.2380, `lib/tdvplayer.js` memverifikasi hash SHA-256 (`"hash"`) di dalam kedua file
+> itu. Satu karakter yang berubah membuat validasi gagal, dan player memaksa watermark **"Created by 3dvista Academic"**
+> muncul (berkedip tiap 8 detik di atas tur).
+>
+> Kejadian nyata, 28 Nov 2026: `scripts/patch-team-poi.py` (sudah dihapus) mengubah aksi klik POI di kedua file itu.
+> Hasil verifikasi dengan algoritma `scripts/sync-publish.ps1`: sebelum patch `hash_valid=true`, sesudah patch
+> `hash_valid=false` untuk kedua file, dan watermark muncul di staging. Ekspor baru 29 Nov (`4e52e5e9c`) menimpa file itu
+> sehingga hash valid lagi, **sekaligus menghapus sambungan POI ke `/team`**.
+
 Tur punya 11 panorama. Podium kategori ada di `360_Exhibition_01`, `360_Booth_01`, `360_Booth_02`
 (`Gallery_01..06` hanya ruang galeri dengan POI panah dan "Info Red 01" per peserta, belum dipakai di sini).
 
-Yang tersambung sekarang: POI "Info Red 01" di `360_Exhibition_01` (yaw 113.23, pitch 3.43),
-yaitu podium berlabel **PEMDA KOTA** -> `pemda-kota`. Area klik: `HotspotPanoramaOverlayArea_0A29341B_1B0A_85C1_41A1_9AD7687FC6E6`.
-Aksi aslinya (toggle popup `Container_047BEA97...`, dibuat di commit `3c0c07f`) sudah diganti oleh
-`scripts/patch-team-poi.py`. Di `script_mobile.js` POI yang sama ada tetapi kontainer popup-nya tidak,
-jadi dulu rusak diam-diam di HP posisi tegak. Patch memperbaikinya.
+Satu-satunya POI podium yang sudah ada (belum bertindak untuk `/team`): "Info Red 01" di `360_Exhibition_01`
+(yaw 113.23, pitch 3.43), podium berlabel **PEMDA KOTA**, area klik `HotspotPanoramaOverlayArea_0A29341B_1B0A_85C1_41A1_9AD7687FC6E6`.
+Aksinya sekarang kembali ke toggle popup lama (`Container_047BEA97...`). Ukurannya kecil (hfov 6.56 derajat, ikon "i" merah di atas
+layar besar podium), sehingga mudah terlewat.
 
-**Cara menambah 5 POI lainnya (disarankan, tahan ekspor ulang):** di 3DVista Studio, tambahkan POI di
-tiap podium dengan aksi **Execute JS**:
+**Satu-satunya cara yang benar:** atur aksi POI langsung di **3DVista Studio**, lalu ekspor ulang dan jalankan
+`powershell -ExecutionPolicy Bypass -File scripts\sync-publish.ps1` (ia memverifikasi `watermark=false` dan `hash_valid=true`).
+Untuk tiap POI podium, tambahkan aksi **Execute JS**:
 
 | Podium | Isi aksi JS |
 |---|---|
@@ -118,14 +127,27 @@ tiap podium dengan aksi **Execute JS**:
 | SMP / SMA Sederajat | `window.kijbOpenTeam('smp-sma-sederajat')` |
 
 Urutan podium dari kiri: BUMN/BUMD, Kementerian/Lembaga/PT, Pemda Kabupaten, Pemda Kota, Pemprov Jabar, SMP/SMA.
-(Ejaan `kementrian` mengikuti slug di situs vote.)
+(Ejaan `kementrian` mengikuti slug di situs vote.) `kijbOpenTeam` didefinisikan di `custom.js`, yang tidak ikut ditimpa ekspor.
+Saran: perbesar ikon POI di Studio (misalnya mendekati 9.5 derajat seperti "Info Red" lain) supaya mudah ditemukan.
 
-Alternatif tanpa Studio: tambahkan `"HotspotPanoramaOverlayArea_<id>": "<kategori>"` ke `POIS` di
-`scripts/patch-team-poi.py`, lalu jalankan skripnya. Skrip hanya mengubah aksi klik POI yang **sudah ada**;
-membuat POI baru butuh posisi (yaw/pitch) yang belum kita punya.
+Di `script_mobile.js` POI yang sama ada tetapi kontainer popup lama tidak ada, jadi di HP posisi tegak ia tidak berfungsi.
+Aksi Execute JS di Studio menyelesaikannya, karena tidak bergantung pada kontainer itu.
 
-**Jalankan ulang skrip setelah setiap ekspor tur dari 3DVista:** `python3 scripts/patch-team-poi.py`
-(`--check` hanya melapor dan keluar dengan kode 1 jika ada yang belum dipatch).
+## Batas ukuran file Pages (25 MiB) dan ekspor ulang
+
+Ekspor ulang dari Studio dapat **mengembalikan file asli yang besar**, dan satu file di atas 25 MiB menggagalkan seluruh build.
+Kejadian nyata, 29 Nov 2026 (`3e8144408`): `public/Vista/files/CTS DECK 1_en.pdf` kembali ke 35,3 MB (versi terkompres 20,06 MB
+ada di commit `ae6e8950e`), dan ketiga project Pages gagal build. Audio `media/audio_*.mp3` juga kembali besar (21,6 dan 38,8 MB);
+itu aman hanya di project yang membuang `media/` saat build (`kijb-staging`).
+
+Setelah tiap ekspor, periksa sebelum push:
+
+```bash
+find public -type f -size +25M -not -path 'public/Vista/media/*'    # harus kosong
+```
+
+Perbaikan cepat untuk PDF itu: `git checkout ae6e8950e -- "public/Vista/files/CTS DECK 1_en.pdf"`.
+Ide tahan lama (belum dikerjakan): layani `/files/*` dari R2 seperti `media/` dan buang `files/` pada build command.
 
 ## Cache (penting)
 
@@ -134,7 +156,7 @@ membuat POI baru butuh posisi (yaw/pitch) yang belum kita punya.
   kalau tidak pengunjung bisa memakai salinan lama berjam-jam. Versi sekarang: `20261128b`.
   Hal yang sama untuk `team.css`, `team.js`, dan `data/inovasi.json` (`?v=` di `team/index.html` dan `team.js`).
 - `script_general.js` / `script_mobile.js` di-cache Cloudflare/browser sampai ~4 jam (`max-age=14400`).
-  Setelah patch POI di-deploy, sebagian pengunjung baru melihat perilaku baru setelah itu.
+  Setelah ekspor baru di-deploy, sebagian pengunjung baru melihat perilaku baru setelah itu.
 
 ## Deploy
 
