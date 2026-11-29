@@ -20,7 +20,7 @@
 
   var params = new URLSearchParams(location.search);
   var EMBED = params.get('embed') === '1';
-  var DATA_URL = 'data/inovasi.json?v=20261129h';
+  var DATA_URL = 'data/inovasi.json?v=20261129i';
   var wide = window.matchMedia('(min-width: 880px)');
 
   var els = {
