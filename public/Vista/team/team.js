@@ -20,7 +20,7 @@
 
   var params = new URLSearchParams(location.search);
   var EMBED = params.get('embed') === '1';
-  var DATA_URL = 'data/inovasi.json?v=20261129d';
+  var DATA_URL = 'data/inovasi.json?v=20261129e';
   var wide = window.matchMedia('(min-width: 880px)');
 
   var els = {
@@ -163,7 +163,7 @@
     placeDetail();
     if (!wide.matches && state.id && refs.detail) {
       var li = refs.detail.parentNode;
-      if (li && li.scrollIntoView) li.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      if (li && li.scrollIntoView) li.scrollIntoView({ block: 'start', behavior: 'smooth' });
     }
   }
 
