@@ -56,16 +56,22 @@ jadi posisi kamera user tetap sama. Halaman `/team` juga bisa dibuka sendiri (ta
 | `category` | ya | Salah satu id kategori |
 | `order` | ya | Urutan dalam kategori |
 | `short`, `title` | ya | Nama pendek (judul daftar) dan judul resmi lengkap |
-| `pdf` | tidak | `pdf/<slug>.pdf`. Tombol "Lihat dokumen" |
-| `pdfHost` | tidak | `"r2"` bila PDF > 25 MiB dan disajikan dari R2 (hanya catatan, kode tidak membacanya) |
+| `pdf` | tidak | `pdf/<slug>.pdf`. Dibuka di viewer dalam halaman (pdf.js dari cdnjs, dimuat saat dipakai) |
+| `thumb` | tidak | `thumb/<slug>.webp`, halaman 1 PDF (640px). Dipakai di daftar dan sebagai sampul dokumen |
 | `description` | tidak | Teks biasa; baris kosong jadi paragraf |
 | `video` | tidak | URL YouTube apa pun (`watch?v=`, `youtu.be`, `embed`, `shorts`). Jadi pemutar + tombol |
-| `instagram` | tidak | URL `https://` |
+| `instagram` | tidak | URL `https://`. Sengaja kosong semua: data asli di produksi banyak yang salah-tempel (lihat di bawah) |
 | `org` | tidak | Nama instansi |
 
 Field kosong (`null`) tidak ditampilkan. Semua teks dirender lewat `textContent` (aman dari XSS).
 
 **Asal data:**
+- Deskripsi, video YouTube, nama instansi, nama file PDF: popup tur produksi `https://kijbvirtualspace.com` (`locale/en.txt` +
+  `script_general.js`). Tiap popup menaut ke `vote.kijbvirtualspace.com/<kategori>/<slug>`, itu kunci pemetaan ke `id` (30/30 cocok).
+  Ukuran 24 PDF lokal sama persis dengan file di produksi. Tautan Instagram/kanal YouTube di popup produksi tidak dipakai: banyak yang
+  duplikat atau salah orang (mis. `jabardigitalacademy` dipakai 9 inovasi).
+- 3 PDF yang tadinya hilang (apo-mayangan 64 MB, ngupahan 58 MB, konservasi-mata-air 30 MB) diambil dari produksi lalu dikompres
+  Ghostscript `/ebook` (jadi 3,1 / 10,9 / 3,7 MB) supaya muat di Pages (batas 25 MiB) tanpa R2.
 - Judul dan kategori: halaman publik `https://vote.kijbvirtualspace.com/<kategori>` (30 inovasi: 4+5+6+5+5+5).
 - PDF: history git `kijb-v2` commit `3c0c07f11` (`public/Vista/files/`), dihapus di `ae6e895` ("remove unused PDFs").
   Dipetakan ke inovasi dengan **membaca teks halaman 1-2 tiap PDF** (`pdftotext`), bukan dari nama file.
@@ -202,10 +208,10 @@ Ide tahan lama (belum dikerjakan): layani `/files/*` dari R2 seperti `media/` da
 
 ## TODO / alasan untuk revisit
 
-- [ ] Unggah 3 PDF besar ke R2 (`scripts/upload-team-pdfs-to-r2.sh`).
+- [x] 3 PDF besar: dikompres dan masuk repo (tidak perlu R2 lagi).
 - [ ] Tambahkan 5 POI podium lainnya (Studio, lihat tabel di atas) dan verifikasi tiap podium membuka kategori yang benar.
-- [ ] Isi `description`, `video`, `instagram`, `org` untuk 30 inovasi (butuh data dari panitia/peserta).
-- [ ] Cari PDF untuk e-Voting, BUNG SENJA, TAPAL DESA.
+- [x] `description`, `video`, `org` diisi dari tur produksi. `instagram` masih kosong (data produksi tidak bisa dipercaya).
+- [ ] PDF untuk e-Voting, BUNG SENJA, TAPAL DESA: tidak ada di produksi juga (popupnya tanpa PDF).
 - [ ] Putuskan nasib popup lama (`Container_047BEA97...` dan ~33 `window_*`) yang kini tidak terpakai; aman dibiarkan.
 - [ ] Pindahkan `/team` ke produksi (`kijbvirtualspace.com`) setelah staging disetujui (`main`, project terpisah, akun lain).
 

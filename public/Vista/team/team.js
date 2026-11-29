@@ -20,7 +20,7 @@
 
   var params = new URLSearchParams(location.search);
   var EMBED = params.get('embed') === '1';
-  var DATA_URL = 'data/inovasi.json?v=20261129j';
+  var DATA_URL = 'data/inovasi.json?v=20261129m';
   var wide = window.matchMedia('(min-width: 880px)');
 
   var els = {
@@ -84,49 +84,150 @@
     ]);
     if (item.org) panel.appendChild(h('p', { class: 'org', text: item.org }));
 
-    var media = h('div', { class: 'media' });
     var pdfOk = item.pdf && /^pdf\/[a-z0-9-]+\.pdf$/.test(item.pdf);
+    var label = item.short || item.title;
 
-    // PDF cover (first page, pre-rendered to thumb/*.webp). The image itself opens the PDF.
-    if (pdfOk && item.thumb && /^thumb\/[a-z0-9-]+\.webp$/.test(item.thumb)) {
-      media.appendChild(h('a', { class: 'shot', href: item.pdf, target: '_blank', rel: 'noopener', 'aria-label': 'Buka dokumen ' + (item.short || item.title) }, [
-        h('img', { src: item.thumb, alt: 'Halaman depan dokumen ' + (item.short || item.title), loading: 'lazy', width: '640', height: '360' })
-      ]));
-    }
-
-    // YouTube: poster image first, the player is only loaded after a click.
+    // 1) Video: poster image first, the player only loads after a click.
     if (vid) {
-      var poster = h('button', { type: 'button', class: 'shot', 'aria-label': 'Putar video ' + (item.short || item.title) }, [
-        h('img', { src: 'https://i.ytimg.com/vi/' + vid + '/hqdefault.jpg', alt: '', loading: 'lazy', width: '480', height: '360' })
+      var poster = h('button', { type: 'button', class: 'shot video', 'aria-label': 'Putar video ' + label }, [
+        h('img', { src: 'https://i.ytimg.com/vi/' + vid + '/hqdefault.jpg', alt: '', loading: 'lazy', width: '480', height: '360' }),
+        h('span', { class: 'play', 'aria-hidden': 'true' })
       ]);
       poster.addEventListener('click', function () {
         poster.replaceWith(h('iframe', {
+          class: 'player',
           src: 'https://www.youtube-nocookie.com/embed/' + vid + '?rel=0&autoplay=1',
-          title: 'Video ' + (item.short || item.title),
+          title: 'Video ' + label,
           allow: 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen',
           allowfullscreen: ''
         }));
       });
-      media.appendChild(poster);
-    }
-    if (media.children.length) {
-      media.className = 'media n' + media.children.length;
-      panel.appendChild(media);
+      panel.appendChild(poster);
     }
 
+    // 2) Description
     if (item.description) panel.appendChild(h('p', { class: 'desc', text: item.description }));
-    else if (!media.children.length) panel.appendChild(h('p', { class: 'empty', text: 'Deskripsi lengkap akan segera tersedia.' }));
+    else if (!vid && !pdfOk) panel.appendChild(h('p', { class: 'empty', text: 'Deskripsi lengkap akan segera tersedia.' }));
 
-    var actions = h('div', { class: 'actions' });
-    if (pdfOk && !item.thumb) {
-      actions.appendChild(h('a', { class: 'btn', href: item.pdf, target: '_blank', rel: 'noopener' }, ['Lihat dokumen']));
+    // 3) Document: first-page cover + button, both open the in-page viewer.
+    if (pdfOk) {
+      var open = function (e) { if (e) e.preventDefault(); openViewer(item.pdf, item.title); };
+      var doc = h('div', { class: 'doc' });
+      if (item.thumb && /^thumb\/[a-z0-9-]+\.webp$/.test(item.thumb)) {
+        var cover = h('a', { class: 'shot', href: item.pdf, target: '_blank', rel: 'noopener', 'aria-label': 'Buka dokumen ' + label }, [
+          h('img', { src: item.thumb, alt: 'Halaman depan dokumen ' + label, loading: 'lazy', width: '640', height: '360' })
+        ]);
+        cover.addEventListener('click', open);
+        doc.appendChild(cover);
+      }
+      var btn = h('a', { class: 'btn', href: item.pdf, target: '_blank', rel: 'noopener' }, ['Lihat dokumen']);
+      btn.addEventListener('click', open);
+      doc.appendChild(h('div', { class: 'actions' }, [btn]));
+      panel.appendChild(doc);
     }
-    var yt = safeUrl(item.video);
-    if (yt) actions.appendChild(h('a', { class: 'btn', href: yt, target: '_blank', rel: 'noopener noreferrer' }, ['YouTube']));
+
     var ig = safeUrl(item.instagram);
-    if (ig) actions.appendChild(h('a', { class: 'btn', href: ig, target: '_blank', rel: 'noopener noreferrer' }, ['Instagram']));
-    if (actions.children.length) panel.appendChild(actions);
+    if (ig) panel.appendChild(h('div', { class: 'actions' }, [h('a', { class: 'btn', href: ig, target: '_blank', rel: 'noopener noreferrer' }, ['Instagram'])]));
     return panel;
+  }
+
+  /* ---------- in-page PDF viewer (pdf.js, loaded on first use) ---------- */
+
+  var PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+  var pdfjsReady = null;
+  var viewer = null;
+
+  function loadPdfjs() {
+    if (pdfjsReady) return pdfjsReady;
+    pdfjsReady = new Promise(function (resolve, reject) {
+      var s = document.createElement('script');
+      s.src = PDFJS + 'pdf.min.js';
+      s.onload = function () {
+        // A cross-origin worker is not allowed: wrap it in a same-origin blob.
+        fetch(PDFJS + 'pdf.worker.min.js').then(function (r) { return r.text(); }).then(function (t) {
+          window.pdfjsLib.GlobalWorkerOptions.workerSrc = URL.createObjectURL(new Blob([t], { type: 'text/javascript' }));
+          resolve(window.pdfjsLib);
+        }).catch(reject);
+      };
+      s.onerror = reject;
+      document.head.appendChild(s);
+    });
+    pdfjsReady.catch(function () { pdfjsReady = null; });
+    return pdfjsReady;
+  }
+
+  function closeViewer() {
+    if (!viewer) return false;
+    if (viewer.observer) viewer.observer.disconnect();
+    if (viewer.doc && viewer.doc.destroy) viewer.doc.destroy();
+    viewer.el.remove();
+    viewer = null;
+    return true;
+  }
+
+  function openViewer(url, title) {
+    closeViewer();
+    var pages = h('div', { class: 'viewer-pages' }, [h('p', { class: 'status', text: 'Memuat dokumen…' })]);
+    var closeBtn = h('button', { type: 'button', class: 'btn', text: 'Tutup' });
+    closeBtn.addEventListener('click', closeViewer);
+    var el = h('div', { class: 'viewer', role: 'dialog', 'aria-label': 'Dokumen ' + title }, [
+      h('div', { class: 'viewer-bar glass' }, [
+        h('span', { class: 'viewer-title', text: title }),
+        h('a', { class: 'btn', href: url, target: '_blank', rel: 'noopener', text: 'Tab baru' }),
+        closeBtn
+      ]),
+      pages
+    ]);
+    document.body.appendChild(el);
+    viewer = { el: el, doc: null, observer: null };
+    var mine = viewer;
+
+    function fail() {
+      if (viewer !== mine) return;
+      pages.replaceChildren(h('div', { class: 'status' }, [
+        h('p', { text: 'Dokumen tidak dapat ditampilkan di sini.' }),
+        h('a', { class: 'btn', href: url, target: '_blank', rel: 'noopener', text: 'Buka di tab baru' })
+      ]));
+    }
+
+    loadPdfjs().then(function (lib) {
+      return lib.getDocument({ url: url }).promise;
+    }).then(function (doc) {
+      if (viewer !== mine) { doc.destroy(); return; }
+      mine.doc = doc;
+      pages.replaceChildren();
+      var width = Math.max(240, Math.min(920, pages.clientWidth - 40)); // leaves room for the scrollbar
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var holders = [];
+      var chain = Promise.resolve();
+      for (var n = 1; n <= doc.numPages; n++) (function (num) {
+        chain = chain.then(function () { return doc.getPage(num); }).then(function (page) {
+          if (viewer !== mine) return;
+          var vp = page.getViewport({ scale: 1 });
+          var scale = width / vp.width;
+          var holder = h('div', { class: 'page' });
+          holder.style.width = width + 'px';
+          holder.style.height = Math.round(vp.height * scale) + 'px';
+          holder._render = function () {
+            if (holder._done) return;
+            holder._done = true;
+            var v = page.getViewport({ scale: scale * dpr });
+            var canvas = document.createElement('canvas');
+            canvas.width = Math.floor(v.width); canvas.height = Math.floor(v.height);
+            holder.appendChild(canvas);
+            page.render({ canvasContext: canvas.getContext('2d'), viewport: v });
+          };
+          pages.appendChild(holder);
+          holders.push(holder);
+          if (mine.observer) mine.observer.observe(holder);
+        });
+      })(n);
+      mine.observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { if (en.isIntersecting) en.target._render(); });
+      }, { root: pages, rootMargin: '800px 0px' });
+      holders.forEach(function (x) { mine.observer.observe(x); });
+      return chain;
+    }).catch(fail);
   }
 
   function placeholder() {
@@ -231,7 +332,9 @@
   els.close.hidden = !EMBED;
   els.close.addEventListener('click', closeEmbed);
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && EMBED) closeEmbed();
+    if (e.key !== 'Escape') return;
+    if (closeViewer()) return;   // Esc closes the document first, then the overlay
+    if (EMBED) closeEmbed();
   });
 
   var onChange = function () { if (data && refs.list) placeDetail(); };

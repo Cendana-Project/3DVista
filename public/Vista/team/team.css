@@ -254,12 +254,11 @@ h1 {
 .btn:hover { background: rgba(255, 255, 255, 0.9); }
 .btn:active { transform: scale(0.97); }
 
-/* PDF cover and YouTube poster */
-.media { display: grid; gap: 12px; margin: 10px 0 14px; }
-@media (min-width: 560px) { .media.n2 { grid-template-columns: 1fr 1fr; } }
+/* Video poster, PDF cover, in-page document viewer */
 .shot {
   display: block;
   position: relative;
+  width: 100%;
   aspect-ratio: 16 / 9;
   padding: 0;
   overflow: hidden;
@@ -271,7 +270,77 @@ h1 {
 }
 .shot img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
 @media (hover: hover) { .shot:hover img { transform: scale(1.03); } }
-.media iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 14px; background: #0f2340; }
+
+/* Play mark drawn in CSS: a glass disc with a triangle, no icon asset. */
+.shot.video .play {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.55);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 6px 20px rgba(29, 53, 87, 0.25);
+}
+.shot.video .play::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-35%, -50%);
+  border-style: solid;
+  border-width: 11px 0 11px 18px;
+  border-color: transparent transparent transparent var(--navy);
+}
+.player { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 14px; background: #0f2340; }
+
+.detail > .shot, .detail > .player { margin: 12px 0 14px; }
+.doc { display: grid; gap: 10px; margin-top: 14px; }
+@media (min-width: 560px) { .doc .shot { max-width: 340px; } }
+
+.viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  background: rgba(243, 248, 254, 0.78);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  backdrop-filter: blur(22px) saturate(160%);
+}
+.viewer-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: calc(10px + env(safe-area-inset-top)) 12px 0;
+  padding: 8px 8px 8px 14px;
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+.viewer-title { flex: 1; min-width: 0; font-weight: 600; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.viewer-bar .btn { flex: none; justify-content: center; min-height: 38px; padding: 0 14px; }
+.viewer-pages {
+  flex: 1;
+  display: grid;
+  justify-content: center;
+  align-content: start;
+  gap: 12px;
+  padding: 12px 12px calc(16px + env(safe-area-inset-bottom));
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+}
+.page {
+  position: relative;
+  background: #fff;
+  border-radius: 6px;
+  box-shadow: 0 4px 18px rgba(50, 95, 144, 0.16);
+  overflow: hidden;
+}
+.page canvas { display: block; width: 100%; height: 100%; }
 
 /* Placeholder in the right pane before anything is picked (desktop only). */
 .placeholder {
@@ -302,7 +371,6 @@ h1 {
 
   .detail { margin-top: 6px; padding: 12px; border-radius: 16px; }
   .detail h2 { font-size: 15px; line-height: 1.4; }
-  .media { margin: 8px 0 10px; }
   .btn { flex: 1 1 100%; justify-content: center; }
 }
 
