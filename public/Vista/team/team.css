@@ -184,6 +184,21 @@ h1 {
 .item:active { transform: scale(0.99); }
 .item[aria-current="true"] { background: rgba(255, 255, 255, 0.85); box-shadow: 0 6px 20px rgba(50, 95, 144, 0.14); }
 
+.item-thumb { display: none; }
+@media (min-width: 880px) {
+  .item-thumb {
+    display: block;
+    flex: none;
+    width: 88px;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid var(--glass-border);
+  }
+}
+
+.item-thumb.ph { background: rgba(255, 255, 255, 0.5); }
+
 .item-body { flex: 1; min-width: 0; }
 .item-title { display: block; font-weight: 600; color: var(--ink); overflow-wrap: anywhere; }
 .item-sub {

@@ -20,7 +20,7 @@
 
   var params = new URLSearchParams(location.search);
   var EMBED = params.get('embed') === '1';
-  var DATA_URL = 'data/inovasi.json?v=20261129e';
+  var DATA_URL = 'data/inovasi.json?v=20261129h';
   var wide = window.matchMedia('(min-width: 880px)');
 
   var els = {
@@ -140,6 +140,8 @@
   function placeDetail() {
     if (refs.detail && refs.detail.parentNode) refs.detail.parentNode.removeChild(refs.detail);
     var cat = categoryById(state.cat);
+    // Wide screens never show an empty pane: default to the first inovasi of the category.
+    if (!state.id && wide.matches) { var first = itemsOf(state.cat)[0]; if (first) state.id = first.id; }
     var item = state.id && data.items.filter(function (i) { return i.id === state.id; })[0];
     refs.detail = item ? buildDetail(cat, item) : null;
 
@@ -178,6 +180,9 @@
     refs.list = h('ul', { class: 'list' });
     items.forEach(function (i) {
       var btn = h('button', { type: 'button', class: 'item', 'data-id': i.id, 'aria-current': 'false' }, [
+        i.thumb && /^thumb\/[a-z0-9-]+\.webp$/.test(i.thumb)
+          ? h('img', { class: 'item-thumb', src: i.thumb, alt: '', loading: 'lazy', width: '96', height: '54' })
+          : h('span', { class: 'item-thumb ph', 'aria-hidden': 'true' }),
         h('span', { class: 'item-body' }, [
           h('span', { class: 'item-title', text: i.short || i.title }),
           i.short && i.short !== i.title ? h('span', { class: 'item-sub', text: i.title }) : null

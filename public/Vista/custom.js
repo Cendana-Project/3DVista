@@ -190,7 +190,7 @@
 
     var frame = document.createElement('iframe');
     frame.className = 'kijb-team-frame';
-    frame.title = 'Showcase Inovasi KIJB 2025';
+    frame.setAttribute('aria-label', 'Showcase Inovasi KIJB 2025'); // not .title: that shows a hover tooltip over the page
     frame.src = 'team/?embed=1' + (category ? '&c=' + encodeURIComponent(category) : '');
 
     // Click on the dim area (outside the panel) closes it, like a normal modal.
