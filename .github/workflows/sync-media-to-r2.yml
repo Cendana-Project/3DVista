@@ -31,4 +31,8 @@ jobs:
           R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
           R2_BUCKET: ${{ secrets.R2_BUCKET }}
-        run: ./scripts/upload-media-to-r2.sh
+          # Put the tag [sync-add-only] in the commit message to upload only objects that are not in
+          # R2 yet and never overwrite existing ones (default: changed files are overwritten, which is
+          # what re-exported tiles need). Only fixed strings come out of this expression.
+          SYNC_ARGS: ${{ contains(github.event.head_commit.message, '[sync-add-only]') && '--ignore-existing' || '' }}
+        run: ./scripts/upload-media-to-r2.sh $SYNC_ARGS

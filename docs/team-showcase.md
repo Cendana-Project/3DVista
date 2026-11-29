@@ -164,6 +164,11 @@ Ide tahan lama (belum dikerjakan): layani `/files/*` dari R2 seperti `media/` da
   `rm -rf public/Vista/media`, output `public/Vista`, binding R2 `MEDIA_BUCKET` -> bucket `kijb-v2`.
   Tile `media/` disajikan dari R2 (lihat `functions/media`), disinkronkan oleh workflow
   `.github/workflows/sync-media-to-r2.yml`. Domain: `staging.kijbvirtualspace.com`.
+  Workflow itu menyalin file yang baru atau berubah ukurannya (**menimpa** objek R2 yang berbeda) dan tidak pernah menghapus.
+  Tambahkan tag `[sync-add-only]` ke pesan commit untuk sekali jalan yang hanya menambah objek yang belum ada (tanpa menimpa).
+  Baris "local vs bucket" di akhir lognya akan berbeda (bucket menyimpan tile lama yang sudah tidak ada di repo); itu bukan error.
+  Setelah ekspor ulang, cek apakah ada key `media/` baru yang belum ada di R2 (mis. `audio_147722AC..._en.mp3` pada ekspor 29 Nov);
+  tanpa itu, file tersebut 404 di staging karena `media/` dibuang saat build Pages.
 - **Setiap project Pages yang membangun `kijb-v2` butuh salah satu dari dua hal:** (a) binding R2 `MEDIA_BUCKET` ke bucket
   yang berisi `media/...` (dan build command `rm -rf public/Vista/media`), atau (b) tetap membawa `media/` sebagai file statis
   (mungkin hanya pada plan yang mengizinkan > 20.000 file). `functions/media` jatuh ke file statis bila binding atau objeknya tidak ada;
