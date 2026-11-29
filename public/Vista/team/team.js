@@ -203,7 +203,6 @@
 
     refs.pane = h('div', { class: 'pane' });
     els.content.replaceChildren(
-      h('p', { class: 'lead', text: items.length + ' inovasi' }),
       h('div', { class: 'layout' }, [refs.list, refs.pane])
     );
 
