@@ -20,7 +20,7 @@
 
   var params = new URLSearchParams(location.search);
   var EMBED = params.get('embed') === '1';
-  var DATA_URL = 'data/inovasi.json?v=20261129m';
+  var DATA_URL = 'data/inovasi.json?v=20261129o';
   var wide = window.matchMedia('(min-width: 880px)');
 
   var els = {
@@ -87,7 +87,15 @@
     var pdfOk = item.pdf && /^pdf\/[a-z0-9-]+\.pdf$/.test(item.pdf);
     var label = item.short || item.title;
 
-    // 1) Video: poster image first, the player only loads after a click.
+    // 1) Primary action first, so it is visible without scrolling: open the document.
+    if (pdfOk) {
+      var open = function (e) { if (e) e.preventDefault(); openViewer(item.pdf, item.title); };
+      var btn = h('a', { class: 'btn primary', href: item.pdf, target: '_blank', rel: 'noopener' }, ['Lihat dokumen']);
+      btn.addEventListener('click', open);
+      panel.appendChild(h('div', { class: 'actions' }, [btn]));
+    }
+
+    // 2) Video: poster image first, the player only loads after a click.
     if (vid) {
       var poster = h('button', { type: 'button', class: 'shot video', 'aria-label': 'Putar video ' + label }, [
         h('img', { src: 'https://i.ytimg.com/vi/' + vid + '/hqdefault.jpg', alt: '', loading: 'lazy', width: '480', height: '360' }),
@@ -105,26 +113,9 @@
       panel.appendChild(poster);
     }
 
-    // 2) Description
+    // 3) Description
     if (item.description) panel.appendChild(h('p', { class: 'desc', text: item.description }));
     else if (!vid && !pdfOk) panel.appendChild(h('p', { class: 'empty', text: 'Deskripsi lengkap akan segera tersedia.' }));
-
-    // 3) Document: first-page cover + button, both open the in-page viewer.
-    if (pdfOk) {
-      var open = function (e) { if (e) e.preventDefault(); openViewer(item.pdf, item.title); };
-      var doc = h('div', { class: 'doc' });
-      if (item.thumb && /^thumb\/[a-z0-9-]+\.webp$/.test(item.thumb)) {
-        var cover = h('a', { class: 'shot', href: item.pdf, target: '_blank', rel: 'noopener', 'aria-label': 'Buka dokumen ' + label }, [
-          h('img', { src: item.thumb, alt: 'Halaman depan dokumen ' + label, loading: 'lazy', width: '640', height: '360' })
-        ]);
-        cover.addEventListener('click', open);
-        doc.appendChild(cover);
-      }
-      var btn = h('a', { class: 'btn', href: item.pdf, target: '_blank', rel: 'noopener' }, ['Lihat dokumen']);
-      btn.addEventListener('click', open);
-      doc.appendChild(h('div', { class: 'actions' }, [btn]));
-      panel.appendChild(doc);
-    }
 
     var ig = safeUrl(item.instagram);
     if (ig) panel.appendChild(h('div', { class: 'actions' }, [h('a', { class: 'btn', href: ig, target: '_blank', rel: 'noopener noreferrer' }, ['Instagram'])]));
