@@ -20,7 +20,7 @@
 
   var params = new URLSearchParams(location.search);
   var EMBED = params.get('embed') === '1';
-  var DATA_URL = 'data/inovasi.json?v=20261129c';
+  var DATA_URL = 'data/inovasi.json?v=20261129d';
   var wide = window.matchMedia('(min-width: 880px)');
 
   var els = {
@@ -84,29 +84,47 @@
     ]);
     if (item.org) panel.appendChild(h('p', { class: 'org', text: item.org }));
 
-    if (vid) {
-      panel.appendChild(h('div', { class: 'video' }, [
-        h('iframe', {
-          src: 'https://www.youtube-nocookie.com/embed/' + vid + '?rel=0',
-          title: 'Video ' + (item.short || item.title),
-          loading: 'lazy',
-          allow: 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen',
-          allowfullscreen: ''
-        })
+    var media = h('div', { class: 'media' });
+    var pdfOk = item.pdf && /^pdf\/[a-z0-9-]+\.pdf$/.test(item.pdf);
+
+    // PDF cover (first page, pre-rendered to thumb/*.webp). The image itself opens the PDF.
+    if (pdfOk && item.thumb && /^thumb\/[a-z0-9-]+\.webp$/.test(item.thumb)) {
+      media.appendChild(h('a', { class: 'shot', href: item.pdf, target: '_blank', rel: 'noopener', 'aria-label': 'Buka dokumen ' + (item.short || item.title) }, [
+        h('img', { src: item.thumb, alt: 'Halaman depan dokumen ' + (item.short || item.title), loading: 'lazy', width: '640', height: '360' })
       ]));
     }
 
+    // YouTube: poster image first, the player is only loaded after a click.
+    if (vid) {
+      var poster = h('button', { type: 'button', class: 'shot', 'aria-label': 'Putar video ' + (item.short || item.title) }, [
+        h('img', { src: 'https://i.ytimg.com/vi/' + vid + '/hqdefault.jpg', alt: '', loading: 'lazy', width: '480', height: '360' })
+      ]);
+      poster.addEventListener('click', function () {
+        poster.replaceWith(h('iframe', {
+          src: 'https://www.youtube-nocookie.com/embed/' + vid + '?rel=0&autoplay=1',
+          title: 'Video ' + (item.short || item.title),
+          allow: 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen',
+          allowfullscreen: ''
+        }));
+      });
+      media.appendChild(poster);
+    }
+    if (media.children.length) {
+      media.className = 'media n' + media.children.length;
+      panel.appendChild(media);
+    }
+
     if (item.description) panel.appendChild(h('p', { class: 'desc', text: item.description }));
-    else if (!vid) panel.appendChild(h('p', { class: 'empty', text: 'Deskripsi lengkap akan segera tersedia.' }));
+    else if (!media.children.length) panel.appendChild(h('p', { class: 'empty', text: 'Deskripsi lengkap akan segera tersedia.' }));
 
     var actions = h('div', { class: 'actions' });
-    if (item.pdf && /^pdf\/[a-z0-9-]+\.pdf$/.test(item.pdf)) {
+    if (pdfOk && !item.thumb) {
       actions.appendChild(h('a', { class: 'btn', href: item.pdf, target: '_blank', rel: 'noopener' }, ['Lihat dokumen']));
     }
     var yt = safeUrl(item.video);
-    if (yt) actions.appendChild(h('a', { class: 'btn secondary', href: yt, target: '_blank', rel: 'noopener noreferrer' }, ['YouTube']));
+    if (yt) actions.appendChild(h('a', { class: 'btn', href: yt, target: '_blank', rel: 'noopener noreferrer' }, ['YouTube']));
     var ig = safeUrl(item.instagram);
-    if (ig) actions.appendChild(h('a', { class: 'btn secondary', href: ig, target: '_blank', rel: 'noopener noreferrer' }, ['Instagram']));
+    if (ig) actions.appendChild(h('a', { class: 'btn', href: ig, target: '_blank', rel: 'noopener noreferrer' }, ['Instagram']));
     if (actions.children.length) panel.appendChild(actions);
     return panel;
   }

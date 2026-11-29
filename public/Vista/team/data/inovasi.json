@@ -44,7 +44,8 @@
       "description": null,
       "video": null,
       "instagram": null,
-      "pdfHost": "r2"
+      "pdfHost": "r2",
+      "thumb": null
     },
     {
       "id": "e-voting",
@@ -56,7 +57,8 @@
       "pdf": null,
       "description": null,
       "video": null,
-      "instagram": null
+      "instagram": null,
+      "thumb": null
     },
     {
       "id": "simotip",
@@ -68,7 +70,8 @@
       "pdf": "pdf/simotip.pdf",
       "description": null,
       "video": null,
-      "instagram": null
+      "instagram": null,
+      "thumb": "thumb/simotip.webp"
     },
     {
       "id": "thr-asyik",
@@ -80,7 +83,8 @@
       "pdf": "pdf/thr-asyik.pdf",
       "description": null,
       "video": null,
-      "instagram": null
+      "instagram": null,
+      "thumb": "thumb/thr-asyik.webp"
     },
     {
       "id": "saschieversity",
@@ -92,7 +96,8 @@
       "pdf": "pdf/saschieversity.pdf",
       "description": null,
       "video": null,
-      "instagram": null
+      "instagram": null,
+      "thumb": "thumb/saschieversity.webp"
     },
     {
       "id": "isopa",
@@ -104,7 +109,8 @@
       "pdf": "pdf/isopa.pdf",
       "description": null,
       "video": null,
-      "instagram": null
+      "instagram": null,
+      "thumb": "thumb/isopa.webp"
     },
     {
       "id": "insting",
@@ -116,7 +122,8 @@
       "pdf": "pdf/insting.pdf",
       "description": null,
       "video": null,
-      "instagram": null
+      "instagram": null,
+      "thumb": "thumb/insting.webp"
     },
     {
       "id": "mentari",
@@ -128,7 +135,8 @@
       "pdf": "pdf/mentari.pdf",
       "description": null,
       "video": null,
-      "instagram": null
+      "instagram": null,
+      "thumb": "thumb/mentari.webp"
     },
     {
       "id": "hts",
@@ -140,7 +148,8 @@
       "pdf": "pdf/hts.pdf",
       "description": null,
       "video": null,
-      "instagram": null
+      "instagram": null,
+      "thumb": "thumb/hts.webp"
     },
     {
       "id": "si-dara-puber",
@@ -152,7 +161,8 @@
       "pdf": "pdf/si-dara-puber.pdf",
       "description": null,
       "video": null,
-      "instagram": null
+      "instagram": null,
+      "thumb": "thumb/si-dara-puber.webp"
     },
     {
       "id": "ketupat-lebaran",
@@ -164,7 +174,8 @@
       "pdf": "pdf/ketupat-lebaran.pdf",
       "description": null,
       "video": null,
-      "instagram": null
+      "instagram": null,
+      "thumb": "thumb/ketupat-lebaran.webp"
     },
     {
       "id": "ngupahan",
@@ -177,7 +188,8 @@
       "description": null,
       "video": null,
       "instagram": null,
-      "pdfHost": "r2"
+      "pdfHost": "r2",
+      "thumb": null
     },
     {
       "id": "nyai",
@@ -189,7 +201,8 @@
       "pdf": "pdf/nyai.pdf",
       "description": null,
       "video": null,
-      "instagram": null
+      "instagram": null,
+      "thumb": "thumb/nyai.webp"
     },
     {
       "id": "si-pintar-online",
@@ -201,7 +214,8 @@
       "pdf": "pdf/si-pintar-online.pdf",
       "description": null,
       "video": null,
-      "instagram": null
+      "instagram": null,
+      "thumb": "thumb/si-pintar-online.webp"
     },
     {
       "id": "simarlin",
@@ -213,7 +227,8 @@
       "pdf": "pdf/simarlin.pdf",
       "description": null,
       "video": null,
-      "instagram": null
+      "instagram": null,
+      "thumb": "thumb/simarlin.webp"
     },
     {
       "id": "bung-senja",
@@ -225,7 +240,8 @@
       "pdf": null,
       "description": null,
       "video": null,
-      "instagram": null
+      "instagram": null,
+      "thumb": null
     },
     {
       "id": "bogor-smart-health",
@@ -237,7 +253,8 @@
       "pdf": "pdf/bogor-smart-health.pdf",
       "description": null,
       "video": null,
-      "instagram": null
+      "instagram": null,
+      "thumb": "thumb/bogor-smart-health.webp"
     },
     {
       "id": "grak-ompimpah",
@@ -249,7 +266,8 @@
       "pdf": "pdf/grak-ompimpah.pdf",
       "description": null,
       "video": null,
-      "instagram": null
+      "instagram": null,
+      "thumb": "thumb/grak-ompimpah.webp"
     },
     {
       "id": "konservasi-mata-air",
@@ -262,7 +280,8 @@
       "description": null,
       "video": null,
       "instagram": null,
-      "pdfHost": "r2"
+      "pdfHost": "r2",
+      "thumb": null
     },
     {
       "id": "smart-k",
@@ -274,7 +293,8 @@
       "pdf": "pdf/smart-k.pdf",
       "description": null,
       "video": null,
-      "instagram": null
+      "instagram": null,
+      "thumb": "thumb/smart-k.webp"
     },
     {
       "id": "tapal-desa",
@@ -286,7 +306,8 @@
       "pdf": null,
       "description": null,
       "video": null,
-      "instagram": null
+      "instagram": null,
+      "thumb": null
     },
     {
       "id": "delman-sarah",
@@ -298,7 +319,8 @@
       "pdf": "pdf/delman-sarah.pdf",
       "description": null,
       "video": null,
-      "instagram": null
+      "instagram": null,
+      "thumb": "thumb/delman-sarah.webp"
     },
     {
       "id": "gisa-prima",
@@ -310,7 +332,8 @@
       "pdf": "pdf/gisa-prima.pdf",
       "description": null,
       "video": null,
-      "instagram": null
+      "instagram": null,
+      "thumb": "thumb/gisa-prima.webp"
     },
     {
       "id": "jabar-digital-academy",
@@ -322,7 +345,8 @@
       "pdf": "pdf/jabar-digital-academy.pdf",
       "description": null,
       "video": null,
-      "instagram": null
+      "instagram": null,
+      "thumb": "thumb/jabar-digital-academy.webp"
     },
     {
       "id": "jabar-form",
@@ -334,7 +358,8 @@
       "pdf": "pdf/jabar-form.pdf",
       "description": null,
       "video": null,
-      "instagram": null
+      "instagram": null,
+      "thumb": "thumb/jabar-form.webp"
     },
     {
       "id": "sabun-nanas",
@@ -346,7 +371,8 @@
       "pdf": "pdf/sabun-nanas.pdf",
       "description": null,
       "video": null,
-      "instagram": null
+      "instagram": null,
+      "thumb": "thumb/sabun-nanas.webp"
     },
     {
       "id": "motor-listrik",
@@ -358,7 +384,8 @@
       "pdf": "pdf/motor-listrik.pdf",
       "description": null,
       "video": null,
-      "instagram": null
+      "instagram": null,
+      "thumb": "thumb/motor-listrik.webp"
     },
     {
       "id": "litnum",
@@ -370,7 +397,8 @@
       "pdf": "pdf/litnum.pdf",
       "description": null,
       "video": null,
-      "instagram": null
+      "instagram": null,
+      "thumb": "thumb/litnum.webp"
     },
     {
       "id": "samving-block",
@@ -382,7 +410,8 @@
       "pdf": "pdf/samving-block.pdf",
       "description": null,
       "video": null,
-      "instagram": null
+      "instagram": null,
+      "thumb": "thumb/samving-block.webp"
     },
     {
       "id": "tonnetar",
@@ -394,7 +423,8 @@
       "pdf": "pdf/tonnetar.pdf",
       "description": null,
       "video": null,
-      "instagram": null
+      "instagram": null,
+      "thumb": "thumb/tonnetar.webp"
     }
   ]
 }

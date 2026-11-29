@@ -22,9 +22,9 @@
   --surface: rgba(255, 255, 255, 0.86);
   --sky-tint: #e6f2fb;
 
-  --glass-bg: rgba(255, 255, 255, 0.6);
-  --glass-border: rgba(255, 255, 255, 0.85);
-  --glass-blur: saturate(150%) blur(16px);
+  --glass-bg: rgba(255, 255, 255, 0.42);
+  --glass-border: rgba(255, 255, 255, 0.9);
+  --glass-blur: saturate(160%) blur(20px);
 
   --radius: 16px;
   --shadow: 0 1px 2px rgba(50, 95, 144, 0.06), 0 8px 24px rgba(50, 95, 144, 0.08);
@@ -37,7 +37,12 @@ html, body { height: 100%; }
 
 body {
   margin: 0;
-  background: linear-gradient(160deg, #f7fbff 0%, var(--bg) 45%, #e8f2fc 100%);
+  background:
+    radial-gradient(60% 45% at 12% 8%, rgba(83, 168, 221, 0.32), transparent 70%),
+    radial-gradient(55% 45% at 92% 30%, rgba(50, 95, 144, 0.20), transparent 70%),
+    radial-gradient(50% 40% at 40% 100%, rgba(250, 223, 78, 0.20), transparent 70%),
+    linear-gradient(160deg, #f7fbff 0%, var(--bg) 50%, #e3effb 100%);
+  background-attachment: fixed;
   color: var(--text);
   font: 15px/1.55 "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   -webkit-text-size-adjust: 100%;
@@ -161,20 +166,23 @@ h1 {
   gap: 12px;
   width: 100%;
   padding: 12px 14px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--glass-border);
   border-radius: var(--radius);
-  background: var(--surface);
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: 0 1px 2px rgba(50, 95, 144, 0.05);
   color: inherit;
   font: inherit;
   text-align: left;
   cursor: pointer;
-  transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: background-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
 }
 @media (hover: hover) {
-  .item:hover { border-color: rgba(83, 168, 221, 0.55); transform: translateY(-1px); }
+  .item:hover { background: rgba(255, 255, 255, 0.7); transform: translateY(-1px); }
 }
 .item:active { transform: scale(0.99); }
-.item[aria-current="true"] { border-color: var(--sky); background: var(--sky-tint); box-shadow: inset 3px 0 0 var(--navy); }
+.item[aria-current="true"] { background: rgba(255, 255, 255, 0.85); box-shadow: 0 6px 20px rgba(50, 95, 144, 0.14); }
 
 .item-body { flex: 1; min-width: 0; }
 .item-title { display: block; font-weight: 600; color: var(--ink); overflow-wrap: anywhere; }
@@ -209,15 +217,6 @@ h1 {
 .detail .desc { white-space: pre-line; line-height: 1.65; }
 .detail .empty { color: var(--muted); font-size: 13.5px; }
 
-.video {
-  position: relative;
-  aspect-ratio: 16 / 9;
-  margin: 4px 0 14px;
-  overflow: hidden;
-  border-radius: 14px;
-  background: #0f2340;
-}
-.video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 
 .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
 
@@ -225,11 +224,13 @@ h1 {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  padding: 0 16px;
-  border: 1px solid transparent;
+  padding: 0 18px;
+  border: 1px solid var(--glass-border);
   border-radius: 12px;
-  background: var(--navy);
-  color: #fff;
+  background: rgba(255, 255, 255, 0.55);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  color: var(--navy);
   font: inherit;
   font-size: 14px;
   font-weight: 600;
@@ -237,10 +238,27 @@ h1 {
   cursor: pointer;
   transition: background-color 0.15s ease, transform 0.15s ease;
 }
-.btn:hover { background: var(--navy-strong); }
-.btn.secondary { background: rgba(255, 255, 255, 0.8); border-color: var(--line); color: var(--navy); }
-.btn.secondary:hover { background: #fff; }
+.btn:hover { background: rgba(255, 255, 255, 0.9); }
 .btn:active { transform: scale(0.97); }
+
+/* PDF cover and YouTube poster */
+.media { display: grid; gap: 12px; margin: 10px 0 14px; }
+@media (min-width: 560px) { .media.n2 { grid-template-columns: 1fr 1fr; } }
+.shot {
+  display: block;
+  position: relative;
+  aspect-ratio: 16 / 9;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.5);
+  box-shadow: 0 4px 16px rgba(50, 95, 144, 0.12);
+  cursor: pointer;
+}
+.shot img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+@media (hover: hover) { .shot:hover img { transform: scale(1.03); } }
+.media iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 14px; background: #0f2340; }
 
 /* Placeholder in the right pane before anything is picked (desktop only). */
 .placeholder {
