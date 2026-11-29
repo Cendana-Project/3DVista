@@ -44,13 +44,6 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 
-/* ---------- decorative key-visual blobs ---------- */
-.backdrop { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
-.blob { position: absolute; border-radius: 999px; filter: blur(46px); }
-.blob-sky { width: 360px; height: 360px; right: -110px; top: -120px; background: rgba(83, 168, 221, 0.28); }
-.blob-green { width: 260px; height: 260px; left: -90px; bottom: -80px; background: rgba(66, 146, 78, 0.14); }
-.blob-yellow { width: 300px; height: 120px; left: 22%; bottom: -40px; background: rgba(250, 223, 78, 0.22); transform: rotate(-24deg); }
-
 .app {
   position: relative;
   z-index: 1;
@@ -87,7 +80,6 @@ body.embed .content { overflow-y: auto; overscroll-behavior: contain; }
   box-shadow: var(--shadow);
 }
 
-.mark { flex: none; }
 .titles { flex: 1; min-width: 0; }
 
 h1 {
