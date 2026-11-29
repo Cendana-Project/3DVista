@@ -296,10 +296,12 @@ h1 {
   body:not(.embed) .list > li { scroll-margin-top: 72px; }
   .item { min-height: 46px; gap: 10px; padding: 8px 10px; border-radius: 14px; }
   .item-title { font-size: 15px; }
+  /* The opened item already shows its cover in the detail below: no second copy in its row. */
+  .item[aria-current="true"] .item-thumb { display: none; }
   .item-sub { display: none; }   /* repeats the title, and the detail shows the full name */
 
   .detail { margin-top: 6px; padding: 12px; border-radius: 16px; }
-  .detail h2 { font-size: 16px; }
+  .detail h2 { font-size: 15px; line-height: 1.4; }
   .media { margin: 8px 0 10px; }
   .btn { flex: 1 1 100%; justify-content: center; }
 }
