@@ -3,11 +3,15 @@ const app = express();
 const path = require('path');
 
 app.use(express.json());
-app.use(express.static(path.join(__dirname, 'public/Vista')));
+const vistaPath = path.join(__dirname, 'public/Vista');
+const staticMiddleware = express.static(vistaPath, { index: false });
 
-app.get('/3dvista', (req, res) => {
-    res.sendFile(path.join(__dirname, 'public/Vista/index.htm'));
+app.get(['/3dvista', '/3dvista/'], (req, res) => {
+    res.sendFile(path.join(vistaPath, 'index.htm'));
 });
+
+app.use('/3DVista', staticMiddleware);
+app.use(staticMiddleware);
 
 app.get('/', (req, res) => {
     res.redirect('/3DVista');
