@@ -190,7 +190,6 @@
     refs.list = h('ul', { class: 'list' });
     items.forEach(function (i) {
       var btn = h('button', { type: 'button', class: 'item', 'data-id': i.id, 'aria-current': 'false' }, [
-        h('span', { class: 'num', text: String(i.order) }),
         h('span', { class: 'item-body' }, [
           h('span', { class: 'item-title', text: i.short || i.title }),
           i.short && i.short !== i.title ? h('span', { class: 'item-sub', text: i.title }) : null
