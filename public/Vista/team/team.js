@@ -20,7 +20,7 @@
 
   var params = new URLSearchParams(location.search);
   var EMBED = params.get('embed') === '1';
-  var DATA_URL = 'data/inovasi.json?v=20261129o';
+  var DATA_URL = 'data/inovasi.json?v=20261129p';
   var wide = window.matchMedia('(min-width: 880px)');
 
   var els = {
@@ -164,7 +164,6 @@
     var el = h('div', { class: 'viewer', role: 'dialog', 'aria-label': 'Dokumen ' + title }, [
       h('div', { class: 'viewer-bar glass' }, [
         h('span', { class: 'viewer-title', text: title }),
-        h('a', { class: 'btn', href: url, target: '_blank', rel: 'noopener', text: 'Tab baru' }),
         closeBtn
       ]),
       pages
