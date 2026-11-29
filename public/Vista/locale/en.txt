@@ -3,17 +3,18 @@
 ## Action
 
 ### PDF
-PopupPDFBehaviour_456BDBAF_36BB_2676_41B9_604921AC8723.url = files/CTS%20DECK%201_en.pdf
 PopupPDFBehaviour_5C934DBD_369B_2256_4198_CAE545D94EBB.url = files/CTS%20DECK%201_en.pdf
-PopupPDFBehaviour_12CE0197_0C21_D571_41A4_38F282992F09.url = files/Buku%20Panduan%20KIJB%202025%20Versi%2003%201%20Juli%202025_en.pdf
+PopupPDFBehaviour_456BDBAF_36BB_2676_41B9_604921AC8723.url = files/CTS%20DECK%201_en.pdf
 PopupPDFBehaviour_2D2A00A5_0D1C_89E7_41A6_785324CD9190.url = files/Buku%20Panduan%20KIJB%202025%20Versi%2003%201%20Juli%202025_en.pdf
-PopupPDFBehaviour_32157C83_2757_34B4_41A1_7AF0A1731C07.url = files/Deskripsi_Bank_bjb_dan_Produk_Kolaborasi_PERSIB_en.pdf
+PopupPDFBehaviour_12CE0197_0C21_D571_41A4_38F282992F09.url = files/Buku%20Panduan%20KIJB%202025%20Versi%2003%201%20Juli%202025_en.pdf
 
 ### URL
 PopupWebFrameBehaviour_11210170_0A7C_11EF_4181_720C1D445F3D.url = https://docs.google.com/forms/d/e/1FAIpQLSc_u1qe2KPg_Iv92K0FBJaEGVY7NlVx2Ud8iRPTjB8CAEdrig/viewform?usp=dialog
 PopupWebFrameBehaviour_16313D7B_0A04_11D1_41A2_FDED37167612.url = https://docs.google.com/forms/d/e/1FAIpQLSc_u1qe2KPg_Iv92K0FBJaEGVY7NlVx2Ud8iRPTjB8CAEdrig/viewform?usp=dialog
-WebFrame_29E80443_063B_272A_4175_C8B43BA8A72B_mobile.url = https://drive.google.com/drive/folders/1IFOCZBQ7fUy0uxITH983ZzvYxoC8XIKw
 WebFrame_2E0880E1_063F_20E6_4145_99C206623D1A.url = https://drive.google.com/drive/folders/1IFOCZBQ7fUy0uxITH983ZzvYxoC8XIKw
+WebFrame_29E80443_063B_272A_4175_C8B43BA8A72B_mobile.url = https://drive.google.com/drive/folders/1IFOCZBQ7fUy0uxITH983ZzvYxoC8XIKw
+WebFrame_71765BB1_28D3_1CD4_41BB_34D54F7E2585_mobile.url = https://staging.kijbvirtualspace.com/documents/Deskripsi_Bank_bjb_dan_Produk_Kolaborasi_PERSIB.pdf
+WebFrame_71765BB1_28D3_1CD4_41BB_34D54F7E2585.url = https://staging.kijbvirtualspace.com/documents/Deskripsi_Bank_bjb_dan_Produk_Kolaborasi_PERSIB.pdf
 PopupWebFrameBehaviour_788946F3_6C54_3071_41C4_C3DB5F43CB03.url = https://vote.kijbvirtualspace.com/alam
 PopupWebFrameBehaviour_2C66B8B9_066B_2F66_4176_B6393F19C6E8.url = https://vote.kijbvirtualspace.com/berseka
 PopupWebFrameBehaviour_4B97DE74_0229_E3EE_413E_AA91EC36DAB8.url = https://vote.kijbvirtualspace.com/depok-single-window
@@ -27,60 +28,60 @@ PopupWebFrameBehaviour_3A2E05BB_061B_215A_4181_21482C0D935C.url = https://vote.k
 PopupWebFrameBehaviour_3B30F46E_05E9_27FA_417A_3F55B3AF74AF.url = https://vote.kijbvirtualspace.com/gerai-berdesa
 PopupWebFrameBehaviour_3EB3289B_05EB_2F59_4168_8E1300917420.url = https://vote.kijbvirtualspace.com/hotline-jabar
 PopupWebFrameBehaviour_5476028D_0219_2339_418A_DABA96D13E34.url = https://vote.kijbvirtualspace.com/ikon-tbc-darmaraja
+PopupWebFrameBehaviour_31C70A18_061F_6327_4171_5FC9FBFA3830.url = https://vote.kijbvirtualspace.com/kementrian-lembaga-pt/instrumen-deteksi-risiko-stunting-pada-remaja-insting
+PopupWebFrameBehaviour_36AA240F_0626_E73A_416D_3CBD905BBAB1.url = https://vote.kijbvirtualspace.com/kementrian-lembaga-pt/instrumen-deteksi-risiko-stunting-pada-remaja-insting
+PopupWebFrameBehaviour_2988C17D_0639_61D9_417A_87A2A9AACF15.url = https://vote.kijbvirtualspace.com/kementrian-lembaga-pt/instrumen-deteksi-risiko-stunting-pada-remaja-insting
+PopupWebFrameBehaviour_300786ED_066F_20FE_4184_A7252BF0584C.url = https://vote.kijbvirtualspace.com/kementrian-lembaga-pt/instrumen-deteksi-risiko-stunting-pada-remaja-insting
+PopupWebFrameBehaviour_4EFAC318_026F_2126_418D_5224D48BF117.url = https://vote.kijbvirtualspace.com/kementrian-lembaga-pt/instrumen-deteksi-risiko-stunting-pada-remaja-insting
+PopupWebFrameBehaviour_35B0A76B_062B_21FA_418C_10D55EFA1A93.url = https://vote.kijbvirtualspace.com/kementrian-lembaga-pt/instrumen-deteksi-risiko-stunting-pada-remaja-insting
+PopupWebFrameBehaviour_4EFCB326_026F_216A_418E_6A59057DAE42.url = https://vote.kijbvirtualspace.com/kementrian-lembaga-pt/instrumen-deteksi-risiko-stunting-pada-remaja-insting
+PopupWebFrameBehaviour_4A957A57_022E_E32A_4179_E2955034ADFD.url = https://vote.kijbvirtualspace.com/kementrian-lembaga-pt/instrumen-deteksi-risiko-stunting-pada-remaja-insting
+PopupWebFrameBehaviour_4E84E30A_026F_213A_418A_2CA6B23BBF91.url = https://vote.kijbvirtualspace.com/kementrian-lembaga-pt/instrumen-deteksi-risiko-stunting-pada-remaja-insting
+PopupWebFrameBehaviour_3002729C_061A_E35F_4187_E7690D3D9AB2.url = https://vote.kijbvirtualspace.com/kementrian-lembaga-pt/instrumen-deteksi-risiko-stunting-pada-remaja-insting
+PopupWebFrameBehaviour_4FB10013_026B_1F29_416B_804562FE40BB.url = https://vote.kijbvirtualspace.com/kementrian-lembaga-pt/instrumen-deteksi-risiko-stunting-pada-remaja-insting
+PopupWebFrameBehaviour_4F983F6E_0269_21FA_4171_B01170012BA2.url = https://vote.kijbvirtualspace.com/kementrian-lembaga-pt/instrumen-deteksi-risiko-stunting-pada-remaja-insting
+PopupWebFrameBehaviour_4357B7F7_0269_20EA_4188_D14AB7C7F4C3.url = https://vote.kijbvirtualspace.com/kementrian-lembaga-pt/instrumen-deteksi-risiko-stunting-pada-remaja-insting
+PopupWebFrameBehaviour_486ADB88_0219_6126_4170_9235FC62B2F1.url = https://vote.kijbvirtualspace.com/kementrian-lembaga-pt/instrumen-deteksi-risiko-stunting-pada-remaja-insting
+PopupWebFrameBehaviour_4350C7F0_0269_20E6_418C_7FC50B3B6768.url = https://vote.kijbvirtualspace.com/kementrian-lembaga-pt/instrumen-deteksi-risiko-stunting-pada-remaja-insting
+PopupWebFrameBehaviour_435357E8_0269_20E6_4186_343CD99DB716.url = https://vote.kijbvirtualspace.com/kementrian-lembaga-pt/instrumen-deteksi-risiko-stunting-pada-remaja-insting
+PopupWebFrameBehaviour_4EF7B32E_026F_217A_4189_5E18431A76B0.url = https://vote.kijbvirtualspace.com/kementrian-lembaga-pt/instrumen-deteksi-risiko-stunting-pada-remaja-insting
+PopupWebFrameBehaviour_3CC69623_0619_636A_417C_E3BCE272F0B0.url = https://vote.kijbvirtualspace.com/kementrian-lembaga-pt/instrumen-deteksi-risiko-stunting-pada-remaja-insting
+PopupWebFrameBehaviour_435B07E2_0269_20EA_4165_1BBE3C283F91.url = https://vote.kijbvirtualspace.com/kementrian-lembaga-pt/instrumen-deteksi-risiko-stunting-pada-remaja-insting
+PopupWebFrameBehaviour_49D4B0CC_021F_7F3E_4190_95403632F9B1.url = https://vote.kijbvirtualspace.com/kementrian-lembaga-pt/instrumen-deteksi-risiko-stunting-pada-remaja-insting
+PopupWebFrameBehaviour_34E854C3_062B_2729_417C_5A318535995A.url = https://vote.kijbvirtualspace.com/kementrian-lembaga-pt/instrumen-deteksi-risiko-stunting-pada-remaja-insting
+PopupWebFrameBehaviour_28E53DA4_0627_616E_4170_BBEDDC61F702.url = https://vote.kijbvirtualspace.com/kementrian-lembaga-pt/instrumen-deteksi-risiko-stunting-pada-remaja-insting
+PopupWebFrameBehaviour_2E276CC6_06FE_E72A_4161_228A33F4B6B0.url = https://vote.kijbvirtualspace.com/kementrian-lembaga-pt/instrumen-deteksi-risiko-stunting-pada-remaja-insting
+PopupWebFrameBehaviour_3260D8B9_0667_2F66_417B_F87052133F68.url = https://vote.kijbvirtualspace.com/kementrian-lembaga-pt/instrumen-deteksi-risiko-stunting-pada-remaja-insting
+PopupWebFrameBehaviour_2F262EE1_06FB_60E6_417C_8E935911BA8F.url = https://vote.kijbvirtualspace.com/kementrian-lembaga-pt/instrumen-deteksi-risiko-stunting-pada-remaja-insting
+PopupWebFrameBehaviour_29E84441_063B_2726_4180_5C0E99120A88.url = https://vote.kijbvirtualspace.com/kementrian-lembaga-pt/instrumen-deteksi-risiko-stunting-pada-remaja-insting
+PopupWebFrameBehaviour_3085C02F_0669_1F7A_417A_D133FCF679E5.url = https://vote.kijbvirtualspace.com/kementrian-lembaga-pt/instrumen-deteksi-risiko-stunting-pada-remaja-insting
+PopupWebFrameBehaviour_34EDB4B6_062B_276B_418D_85796BCD2B5F.url = https://vote.kijbvirtualspace.com/kementrian-lembaga-pt/instrumen-deteksi-risiko-stunting-pada-remaja-insting
+PopupWebFrameBehaviour_34F784AE_062B_277A_4111_A76D9ECD1CE0.url = https://vote.kijbvirtualspace.com/kementrian-lembaga-pt/instrumen-deteksi-risiko-stunting-pada-remaja-insting
+PopupWebFrameBehaviour_37B1FE9A_061B_235B_4170_447A6D2EAA71.url = https://vote.kijbvirtualspace.com/kementrian-lembaga-pt/instrumen-deteksi-risiko-stunting-pada-remaja-insting
+PopupWebFrameBehaviour_34FB44A2_062B_276A_4179_87C8E8B34122.url = https://vote.kijbvirtualspace.com/kementrian-lembaga-pt/instrumen-deteksi-risiko-stunting-pada-remaja-insting
+PopupWebFrameBehaviour_43E514D2_026B_272A_4150_4BF487F3FFCF.url = https://vote.kijbvirtualspace.com/kementrian-lembaga-pt/instrumen-deteksi-risiko-stunting-pada-remaja-insting
+PopupWebFrameBehaviour_4DA27367_0279_61EA_4180_3093469C1F4D.url = https://vote.kijbvirtualspace.com/kementrian-lembaga-pt/instrumen-deteksi-risiko-stunting-pada-remaja-insting
+PopupWebFrameBehaviour_36B313FF_0626_E0DA_4120_246D5753AF8C.url = https://vote.kijbvirtualspace.com/kementrian-lembaga-pt/instrumen-deteksi-risiko-stunting-pada-remaja-insting
+PopupWebFrameBehaviour_283E7230_3589_666A_4197_1B0DEEA996C0.url = https://vote.kijbvirtualspace.com/kementrian-lembaga-pt/instrumen-deteksi-risiko-stunting-pada-remaja-insting
+PopupWebFrameBehaviour_4EDCF97E_021B_61DA_4181_91C1889F5745.url = https://vote.kijbvirtualspace.com/kementrian-lembaga-pt/instrumen-deteksi-risiko-stunting-pada-remaja-insting
+PopupWebFrameBehaviour_48E6B653_0219_632A_4186_E2B9B2523A8E.url = https://vote.kijbvirtualspace.com/kementrian-lembaga-pt/instrumen-deteksi-risiko-stunting-pada-remaja-insting
+PopupWebFrameBehaviour_306AE786_062B_212A_418E_2ED56CE66776.url = https://vote.kijbvirtualspace.com/kementrian-lembaga-pt/instrumen-deteksi-risiko-stunting-pada-remaja-insting
+PopupWebFrameBehaviour_3CFDA615_0619_632E_418E_116641E99135.url = https://vote.kijbvirtualspace.com/kementrian-lembaga-pt/instrumen-deteksi-risiko-stunting-pada-remaja-insting
+PopupWebFrameBehaviour_3CFB560D_0619_6339_418B_A28C5077D0FA.url = https://vote.kijbvirtualspace.com/kementrian-lembaga-pt/instrumen-deteksi-risiko-stunting-pada-remaja-insting
 PopupWebFrameBehaviour_3CF7A603_0619_632A_4182_0AF25258A995.url = https://vote.kijbvirtualspace.com/kementrian-lembaga-pt/instrumen-deteksi-risiko-stunting-pada-remaja-insting
 PopupWebFrameBehaviour_36A59416_0626_E72B_417A_7695DD71E864.url = https://vote.kijbvirtualspace.com/kementrian-lembaga-pt/instrumen-deteksi-risiko-stunting-pada-remaja-insting
-PopupWebFrameBehaviour_36AA240F_0626_E73A_416D_3CBD905BBAB1.url = https://vote.kijbvirtualspace.com/kementrian-lembaga-pt/instrumen-deteksi-risiko-stunting-pada-remaja-insting
+PopupWebFrameBehaviour_4AA11EFD_022B_60D9_4184_E8FEEDBD6F0D.url = https://vote.kijbvirtualspace.com/kementrian-lembaga-pt/instrumen-deteksi-risiko-stunting-pada-remaja-insting
 PopupWebFrameBehaviour_36A80406_0626_E72A_4160_04BFC5E68FBC.url = https://vote.kijbvirtualspace.com/kementrian-lembaga-pt/instrumen-deteksi-risiko-stunting-pada-remaja-insting
-PopupWebFrameBehaviour_36B313FF_0626_E0DA_4120_246D5753AF8C.url = https://vote.kijbvirtualspace.com/kementrian-lembaga-pt/instrumen-deteksi-risiko-stunting-pada-remaja-insting
-PopupWebFrameBehaviour_4DA27367_0279_61EA_4180_3093469C1F4D.url = https://vote.kijbvirtualspace.com/kementrian-lembaga-pt/instrumen-deteksi-risiko-stunting-pada-remaja-insting
+PopupWebFrameBehaviour_37DA8F42_062B_E12B_4180_DF6291D4CBE7.url = https://vote.kijbvirtualspace.com/kementrian-lembaga-pt/instrumen-deteksi-risiko-stunting-pada-remaja-insting
+PopupWebFrameBehaviour_37F71195_062F_2129_4187_AC95A68FCD8A.url = https://vote.kijbvirtualspace.com/kementrian-lembaga-pt/instrumen-deteksi-risiko-stunting-pada-remaja-insting
 PopupWebFrameBehaviour_4DB94359_0279_6126_417D_E8B1379CADEA.url = https://vote.kijbvirtualspace.com/kementrian-lembaga-pt/instrumen-deteksi-risiko-stunting-pada-remaja-insting
 PopupWebFrameBehaviour_4DBC7352_0279_612A_4183_E6929FFF06FC.url = https://vote.kijbvirtualspace.com/kementrian-lembaga-pt/instrumen-deteksi-risiko-stunting-pada-remaja-insting
 PopupWebFrameBehaviour_4DB39344_0279_612E_418F_584B62FAF1A5.url = https://vote.kijbvirtualspace.com/kementrian-lembaga-pt/instrumen-deteksi-risiko-stunting-pada-remaja-insting
 PopupWebFrameBehaviour_37EAA19E_062F_215A_418B_D33069D90E6C.url = https://vote.kijbvirtualspace.com/kementrian-lembaga-pt/instrumen-deteksi-risiko-stunting-pada-remaja-insting
-PopupWebFrameBehaviour_2F262EE1_06FB_60E6_417C_8E935911BA8F.url = https://vote.kijbvirtualspace.com/kementrian-lembaga-pt/instrumen-deteksi-risiko-stunting-pada-remaja-insting
-PopupWebFrameBehaviour_37F71195_062F_2129_4187_AC95A68FCD8A.url = https://vote.kijbvirtualspace.com/kementrian-lembaga-pt/instrumen-deteksi-risiko-stunting-pada-remaja-insting
-PopupWebFrameBehaviour_37F6D18D_062F_2139_4187_7F94E7AB93A1.url = https://vote.kijbvirtualspace.com/kementrian-lembaga-pt/instrumen-deteksi-risiko-stunting-pada-remaja-insting
 PopupWebFrameBehaviour_37FFF184_062F_212F_4185_2A79DEA3F032.url = https://vote.kijbvirtualspace.com/kementrian-lembaga-pt/instrumen-deteksi-risiko-stunting-pada-remaja-insting
-PopupWebFrameBehaviour_3CFDA615_0619_632E_418E_116641E99135.url = https://vote.kijbvirtualspace.com/kementrian-lembaga-pt/instrumen-deteksi-risiko-stunting-pada-remaja-insting
+PopupWebFrameBehaviour_37F6D18D_062F_2139_4187_7F94E7AB93A1.url = https://vote.kijbvirtualspace.com/kementrian-lembaga-pt/instrumen-deteksi-risiko-stunting-pada-remaja-insting
 PopupWebFrameBehaviour_30B8EC1E_062B_E75A_4180_2A7763C51CF7.url = https://vote.kijbvirtualspace.com/kementrian-lembaga-pt/instrumen-deteksi-risiko-stunting-pada-remaja-insting
 PopupWebFrameBehaviour_308BB4C4_062B_E72E_4186_917B193E7F25.url = https://vote.kijbvirtualspace.com/kementrian-lembaga-pt/instrumen-deteksi-risiko-stunting-pada-remaja-insting
-PopupWebFrameBehaviour_37DA8F42_062B_E12B_4180_DF6291D4CBE7.url = https://vote.kijbvirtualspace.com/kementrian-lembaga-pt/instrumen-deteksi-risiko-stunting-pada-remaja-insting
-PopupWebFrameBehaviour_3CC69623_0619_636A_417C_E3BCE272F0B0.url = https://vote.kijbvirtualspace.com/kementrian-lembaga-pt/instrumen-deteksi-risiko-stunting-pada-remaja-insting
-PopupWebFrameBehaviour_35B0A76B_062B_21FA_418C_10D55EFA1A93.url = https://vote.kijbvirtualspace.com/kementrian-lembaga-pt/instrumen-deteksi-risiko-stunting-pada-remaja-insting
-PopupWebFrameBehaviour_300786ED_066F_20FE_4184_A7252BF0584C.url = https://vote.kijbvirtualspace.com/kementrian-lembaga-pt/instrumen-deteksi-risiko-stunting-pada-remaja-insting
-PopupWebFrameBehaviour_4AA11EFD_022B_60D9_4184_E8FEEDBD6F0D.url = https://vote.kijbvirtualspace.com/kementrian-lembaga-pt/instrumen-deteksi-risiko-stunting-pada-remaja-insting
-PopupWebFrameBehaviour_48E6B653_0219_632A_4186_E2B9B2523A8E.url = https://vote.kijbvirtualspace.com/kementrian-lembaga-pt/instrumen-deteksi-risiko-stunting-pada-remaja-insting
-PopupWebFrameBehaviour_486ADB88_0219_6126_4170_9235FC62B2F1.url = https://vote.kijbvirtualspace.com/kementrian-lembaga-pt/instrumen-deteksi-risiko-stunting-pada-remaja-insting
-PopupWebFrameBehaviour_3CFB560D_0619_6339_418B_A28C5077D0FA.url = https://vote.kijbvirtualspace.com/kementrian-lembaga-pt/instrumen-deteksi-risiko-stunting-pada-remaja-insting
-PopupWebFrameBehaviour_49D4B0CC_021F_7F3E_4190_95403632F9B1.url = https://vote.kijbvirtualspace.com/kementrian-lembaga-pt/instrumen-deteksi-risiko-stunting-pada-remaja-insting
-PopupWebFrameBehaviour_4F983F6E_0269_21FA_4171_B01170012BA2.url = https://vote.kijbvirtualspace.com/kementrian-lembaga-pt/instrumen-deteksi-risiko-stunting-pada-remaja-insting
-PopupWebFrameBehaviour_4FB10013_026B_1F29_416B_804562FE40BB.url = https://vote.kijbvirtualspace.com/kementrian-lembaga-pt/instrumen-deteksi-risiko-stunting-pada-remaja-insting
-PopupWebFrameBehaviour_2988C17D_0639_61D9_417A_87A2A9AACF15.url = https://vote.kijbvirtualspace.com/kementrian-lembaga-pt/instrumen-deteksi-risiko-stunting-pada-remaja-insting
-PopupWebFrameBehaviour_4EF7B32E_026F_217A_4189_5E18431A76B0.url = https://vote.kijbvirtualspace.com/kementrian-lembaga-pt/instrumen-deteksi-risiko-stunting-pada-remaja-insting
-PopupWebFrameBehaviour_4EFCB326_026F_216A_418E_6A59057DAE42.url = https://vote.kijbvirtualspace.com/kementrian-lembaga-pt/instrumen-deteksi-risiko-stunting-pada-remaja-insting
-PopupWebFrameBehaviour_4EFAC318_026F_2126_418D_5224D48BF117.url = https://vote.kijbvirtualspace.com/kementrian-lembaga-pt/instrumen-deteksi-risiko-stunting-pada-remaja-insting
-PopupWebFrameBehaviour_4E84E30A_026F_213A_418A_2CA6B23BBF91.url = https://vote.kijbvirtualspace.com/kementrian-lembaga-pt/instrumen-deteksi-risiko-stunting-pada-remaja-insting
-PopupWebFrameBehaviour_4357B7F7_0269_20EA_4188_D14AB7C7F4C3.url = https://vote.kijbvirtualspace.com/kementrian-lembaga-pt/instrumen-deteksi-risiko-stunting-pada-remaja-insting
-PopupWebFrameBehaviour_4350C7F0_0269_20E6_418C_7FC50B3B6768.url = https://vote.kijbvirtualspace.com/kementrian-lembaga-pt/instrumen-deteksi-risiko-stunting-pada-remaja-insting
-PopupWebFrameBehaviour_435357E8_0269_20E6_4186_343CD99DB716.url = https://vote.kijbvirtualspace.com/kementrian-lembaga-pt/instrumen-deteksi-risiko-stunting-pada-remaja-insting
-PopupWebFrameBehaviour_435B07E2_0269_20EA_4165_1BBE3C283F91.url = https://vote.kijbvirtualspace.com/kementrian-lembaga-pt/instrumen-deteksi-risiko-stunting-pada-remaja-insting
-PopupWebFrameBehaviour_34E854C3_062B_2729_417C_5A318535995A.url = https://vote.kijbvirtualspace.com/kementrian-lembaga-pt/instrumen-deteksi-risiko-stunting-pada-remaja-insting
-PopupWebFrameBehaviour_34EDB4B6_062B_276B_418D_85796BCD2B5F.url = https://vote.kijbvirtualspace.com/kementrian-lembaga-pt/instrumen-deteksi-risiko-stunting-pada-remaja-insting
-PopupWebFrameBehaviour_34F784AE_062B_277A_4111_A76D9ECD1CE0.url = https://vote.kijbvirtualspace.com/kementrian-lembaga-pt/instrumen-deteksi-risiko-stunting-pada-remaja-insting
-PopupWebFrameBehaviour_34FB44A2_062B_276A_4179_87C8E8B34122.url = https://vote.kijbvirtualspace.com/kementrian-lembaga-pt/instrumen-deteksi-risiko-stunting-pada-remaja-insting
-PopupWebFrameBehaviour_3002729C_061A_E35F_4187_E7690D3D9AB2.url = https://vote.kijbvirtualspace.com/kementrian-lembaga-pt/instrumen-deteksi-risiko-stunting-pada-remaja-insting
-PopupWebFrameBehaviour_3260D8B9_0667_2F66_417B_F87052133F68.url = https://vote.kijbvirtualspace.com/kementrian-lembaga-pt/instrumen-deteksi-risiko-stunting-pada-remaja-insting
-PopupWebFrameBehaviour_2E276CC6_06FE_E72A_4161_228A33F4B6B0.url = https://vote.kijbvirtualspace.com/kementrian-lembaga-pt/instrumen-deteksi-risiko-stunting-pada-remaja-insting
-PopupWebFrameBehaviour_43E514D2_026B_272A_4150_4BF487F3FFCF.url = https://vote.kijbvirtualspace.com/kementrian-lembaga-pt/instrumen-deteksi-risiko-stunting-pada-remaja-insting
-PopupWebFrameBehaviour_31C70A18_061F_6327_4171_5FC9FBFA3830.url = https://vote.kijbvirtualspace.com/kementrian-lembaga-pt/instrumen-deteksi-risiko-stunting-pada-remaja-insting
-PopupWebFrameBehaviour_37B1FE9A_061B_235B_4170_447A6D2EAA71.url = https://vote.kijbvirtualspace.com/kementrian-lembaga-pt/instrumen-deteksi-risiko-stunting-pada-remaja-insting
-PopupWebFrameBehaviour_28E53DA4_0627_616E_4170_BBEDDC61F702.url = https://vote.kijbvirtualspace.com/kementrian-lembaga-pt/instrumen-deteksi-risiko-stunting-pada-remaja-insting
-PopupWebFrameBehaviour_3085C02F_0669_1F7A_417A_D133FCF679E5.url = https://vote.kijbvirtualspace.com/kementrian-lembaga-pt/instrumen-deteksi-risiko-stunting-pada-remaja-insting
-PopupWebFrameBehaviour_4EDCF97E_021B_61DA_4181_91C1889F5745.url = https://vote.kijbvirtualspace.com/kementrian-lembaga-pt/instrumen-deteksi-risiko-stunting-pada-remaja-insting
-PopupWebFrameBehaviour_29E84441_063B_2726_4180_5C0E99120A88.url = https://vote.kijbvirtualspace.com/kementrian-lembaga-pt/instrumen-deteksi-risiko-stunting-pada-remaja-insting
-PopupWebFrameBehaviour_4A957A57_022E_E32A_4179_E2955034ADFD.url = https://vote.kijbvirtualspace.com/kementrian-lembaga-pt/instrumen-deteksi-risiko-stunting-pada-remaja-insting
-PopupWebFrameBehaviour_306AE786_062B_212A_418E_2ED56CE66776.url = https://vote.kijbvirtualspace.com/kementrian-lembaga-pt/instrumen-deteksi-risiko-stunting-pada-remaja-insting
-PopupWebFrameBehaviour_283E7230_3589_666A_4197_1B0DEEA996C0.url = https://vote.kijbvirtualspace.com/kementrian-lembaga-pt/instrumen-deteksi-risiko-stunting-pada-remaja-insting
 PopupWebFrameBehaviour_505F5AC7_0229_232A_4174_DA5E28B55D1B.url = https://vote.kijbvirtualspace.com/klinik-inovasi
 PopupWebFrameBehaviour_54EF9744_0219_212E_4182_54B2CAC2A74C.url = https://vote.kijbvirtualspace.com/lapor-pak
 PopupWebFrameBehaviour_338972C4_066F_232E_418B_491F558CF2AE.url = https://vote.kijbvirtualspace.com/lapormeter
@@ -99,78 +100,79 @@ PopupWebFrameBehaviour_2E30B0F2_063F_20EA_416B_C21363ECBAB8.url = https://vote.k
 PopupWebFrameBehaviour_43CFF192_05F9_212A_4180_D6E65A1EAA1C.url = https://vote.kijbvirtualspace.com/spektakular
 PopupWebFrameBehaviour_56570EA1_0227_2366_4179_C55627416631.url = https://vote.kijbvirtualspace.com/titatu
 PopupWebFrameBehaviour_12C9F7AE_1D13_9AE3_41AC_44920855701E.url = https://wa.me/+6281214271916
-WebFrame_07D6B004_0970_20CA_4193_C29DB2325CB6_mobile.url = //www.youtube.com/embed/jhvoTZWOYVY?autoplay=1
 WebFrame_07D6B004_0970_20CA_4193_C29DB2325CB6.url = //www.youtube.com/embed/jhvoTZWOYVY?autoplay=1
+WebFrame_07D6B004_0970_20CA_4193_C29DB2325CB6_mobile.url = //www.youtube.com/embed/jhvoTZWOYVY?autoplay=1
 WebFrame_4FB10014_026B_1F2F_415E_D47C762EC148_mobile.url = //www.youtube.com/embed/1WTU1D84qV0?v=1WTU1D84qV0
 WebFrame_55DA0EBA_022B_235B_4183_20CD30643439.url = //www.youtube.com/embed/1WTU1D84qV0?v=1WTU1D84qV0
 WebFrame_566008F3_022E_E0E9_414E_05F3B33C642B.url = //www.youtube.com/embed/3MwGHYM-A-k?v=3MwGHYM-A-k
 WebFrame_43E7E4D2_026B_272A_4184_3DB827E3343E_mobile.url = //www.youtube.com/embed/3MwGHYM-A-k?v=3MwGHYM-A-k
-WebFrame_55AC7E97_0227_232A_418A_E3F1FF99B64C.url = //www.youtube.com/embed/4MTkOdwZK58?v=4MTkOdwZK58
 WebFrame_49DAD0D3_021F_7F2A_4188_738C682E8367_mobile.url = //www.youtube.com/embed/4MTkOdwZK58?v=4MTkOdwZK58
-WebFrame_28380232_3589_666E_41C5_176352E1318D_mobile.url = //www.youtube.com/embed/SkDyPI9MUjk?v=SkDyPI9MUjk
+WebFrame_55AC7E97_0227_232A_418A_E3F1FF99B64C.url = //www.youtube.com/embed/4MTkOdwZK58?v=4MTkOdwZK58
 WebFrame_33B6D2B8_066F_2366_417C_707EA7FF2E94.url = //www.youtube.com/embed/SkDyPI9MUjk?v=SkDyPI9MUjk
+WebFrame_28380232_3589_666E_41C5_176352E1318D_mobile.url = //www.youtube.com/embed/SkDyPI9MUjk?v=SkDyPI9MUjk
+WebFrame_71772BAB_28D3_1CF4_41BC_D519B4D2700B.url = //www.youtube.com/embed/giT3kEAfRiY?v=giT3kEAfRiY
+WebFrame_71772BAB_28D3_1CF4_41BC_D519B4D2700B_mobile.url = //www.youtube.com/embed/giT3kEAfRiY?v=giT3kEAfRiY
 WebFrame_48E6E655_0219_632E_4173_A219768496D8_mobile.url = //www.youtube.com/embed/mT8JpFkk_rY?v=mT8JpFkk_rY
 WebFrame_300636EF_066F_20FA_4185_9CD06EAA7F1F_mobile.url = //www.youtube.com/embed/q7NYrHSVpP4?v=q7NYrHSVpP4
 WebFrame_2C6D18A4_066B_2F6F_4184_710E4190BC69.url = //www.youtube.com/embed/q7NYrHSVpP4?v=q7NYrHSVpP4
-WebFrame_3A2085AC_061B_217E_4160_6DE1705CB908.url = //www.youtube.com/embed/-AXEA2IK2Tk
 WebFrame_35B09773_062B_21EA_4181_2FC170E584A1_mobile.url = //www.youtube.com/embed/-AXEA2IK2Tk
+WebFrame_3A2085AC_061B_217E_4160_6DE1705CB908.url = //www.youtube.com/embed/-AXEA2IK2Tk
 WebFrame_3B23244C_05E9_273F_4148_038C859D1AC4.url = //www.youtube.com/embed/1ty0vSsCjBM?si=cJJEaXSFu4UbVDiB
 WebFrame_306F7787_062B_212A_416C_945675281227_mobile.url = //www.youtube.com/embed/1ty0vSsCjBM?si=cJJEaXSFu4UbVDiB
-WebFrame_2E8686B3_06E9_636A_4180_5EF5D83AD9B4.url = //www.youtube.com/embed/1x8q-Og45MQ
 WebFrame_2E26ECC9_06FE_E726_4170_19F9ACC3047E_mobile.url = //www.youtube.com/embed/1x8q-Og45MQ
-WebFrame_3CFD8626_0619_636A_418A_10CF4CA1CF56_mobile.url = //www.youtube.com/embed/6rY7adaw4Ks?si=Klv6pH3GqdwlwS6a
+WebFrame_2E8686B3_06E9_636A_4180_5EF5D83AD9B4.url = //www.youtube.com/embed/1x8q-Og45MQ
 WebFrame_43CCE188_05F9_2126_4183_AAFD3C5F2C3E.url = //www.youtube.com/embed/6rY7adaw4Ks?si=Klv6pH3GqdwlwS6a
-WebFrame_5465E285_0219_2329_418A_E7E9226E4B9D.url = //www.youtube.com/embed/7fT3hfRryX0
+WebFrame_3CFD8626_0619_636A_418A_10CF4CA1CF56_mobile.url = //www.youtube.com/embed/6rY7adaw4Ks?si=Klv6pH3GqdwlwS6a
 WebFrame_4AA8EA5D_022E_E3D9_4162_527DDE9F5B4C_mobile.url = //www.youtube.com/embed/7fT3hfRryX0
-WebFrame_36A90411_0626_E726_4189_C7231A16679A_mobile.url = //www.youtube.com/embed/CcH3kDBWVBk?feature=shared
+WebFrame_5465E285_0219_2329_418A_E7E9226E4B9D.url = //www.youtube.com/embed/7fT3hfRryX0
+WebFrame_3CC24624_0619_636E_4188_4439A49DA9D0_mobile.url = //www.youtube.com/embed/CcH3kDBWVBk?feature=shared
+WebFrame_3CFE6617_0619_632A_4186_41C4DF5965E8_mobile.url = //www.youtube.com/embed/CcH3kDBWVBk?feature=shared
+WebFrame_3CFFB610_0619_6326_4186_498FC75C407A_mobile.url = //www.youtube.com/embed/CcH3kDBWVBk?feature=shared
 WebFrame_36A68418_0626_E726_4176_FA354BB95DFC_mobile.url = //www.youtube.com/embed/CcH3kDBWVBk?feature=shared
+WebFrame_36A90411_0626_E726_4189_C7231A16679A_mobile.url = //www.youtube.com/embed/CcH3kDBWVBk?feature=shared
+WebFrame_36AD4408_0626_E726_4179_A2FFD44023FC_mobile.url = //www.youtube.com/embed/CcH3kDBWVBk?feature=shared
+WebFrame_4B64C971_023F_61E6_4183_823366FC3B95.url = //www.youtube.com/embed/CcH3kDBWVBk?feature=shared
+WebFrame_4DA70368_0279_61E6_4178_97E6A1267A06_mobile.url = //www.youtube.com/embed/CcH3kDBWVBk?feature=shared
 WebFrame_4DBB235B_0279_61DA_4183_0E7088B5A445_mobile.url = //www.youtube.com/embed/CcH3kDBWVBk?feature=shared
 WebFrame_4DBB4353_0279_612A_417A_85CA3AF4AE75_mobile.url = //www.youtube.com/embed/CcH3kDBWVBk?feature=shared
-WebFrame_3CC24624_0619_636E_4188_4439A49DA9D0_mobile.url = //www.youtube.com/embed/CcH3kDBWVBk?feature=shared
 WebFrame_37F4E19F_062F_2159_4176_E022D9061278_mobile.url = //www.youtube.com/embed/CcH3kDBWVBk?feature=shared
+WebFrame_34F374B7_062B_2769_415B_23BC02FFE8C4_mobile.url = //www.youtube.com/embed/CcH3kDBWVBk?feature=shared
 WebFrame_37F40196_062F_212B_4143_B18078B95E4E_mobile.url = //www.youtube.com/embed/CcH3kDBWVBk?feature=shared
-WebFrame_36AD4408_0626_E726_4179_A2FFD44023FC_mobile.url = //www.youtube.com/embed/CcH3kDBWVBk?feature=shared
-WebFrame_3CFFB610_0619_6326_4186_498FC75C407A_mobile.url = //www.youtube.com/embed/CcH3kDBWVBk?feature=shared
+WebFrame_37F17190_062F_2126_4171_E93D42405250_mobile.url = //www.youtube.com/embed/CcH3kDBWVBk?feature=shared
+WebFrame_34F0A4B0_062B_2766_4177_F0B29DC4DE22_mobile.url = //www.youtube.com/embed/CcH3kDBWVBk?feature=shared
 WebFrame_30B86C1F_062B_E75A_417F_B6F7B3F4425F_mobile.url = //www.youtube.com/embed/CcH3kDBWVBk?feature=shared
 WebFrame_308B24C6_062B_E72A_4171_09EB7A02595A_mobile.url = //www.youtube.com/embed/CcH3kDBWVBk?feature=shared
 WebFrame_37D8BF45_062B_E12E_416A_C536E6F06280_mobile.url = //www.youtube.com/embed/CcH3kDBWVBk?feature=shared
 WebFrame_4EDA597F_021B_61D9_4190_525AF6844D4A_mobile.url = //www.youtube.com/embed/CcH3kDBWVBk?feature=shared
-WebFrame_37F17190_062F_2126_4171_E93D42405250_mobile.url = //www.youtube.com/embed/CcH3kDBWVBk?feature=shared
-WebFrame_3CFE6617_0619_632A_4186_41C4DF5965E8_mobile.url = //www.youtube.com/embed/CcH3kDBWVBk?feature=shared
-WebFrame_4DA70368_0279_61E6_4178_97E6A1267A06_mobile.url = //www.youtube.com/embed/CcH3kDBWVBk?feature=shared
-WebFrame_4EF87328_026F_2166_4164_49B4DFB99C30_mobile.url = //www.youtube.com/embed/CcH3kDBWVBk?feature=shared
-WebFrame_4350A7E9_0269_20E6_4189_78D70DC7DA96_mobile.url = //www.youtube.com/embed/CcH3kDBWVBk?feature=shared
 WebFrame_4EF20330_026F_2166_417B_95D889AEA27A_mobile.url = //www.youtube.com/embed/CcH3kDBWVBk?feature=shared
-WebFrame_4353E7F2_0269_20EA_417F_BF7BAF6F51E4_mobile.url = //www.youtube.com/embed/CcH3kDBWVBk?feature=shared
 WebFrame_34EFB4C4_062B_272F_418D_0E89E35E23DB_mobile.url = //www.youtube.com/embed/CcH3kDBWVBk?feature=shared
-WebFrame_4B64C971_023F_61E6_4183_823366FC3B95.url = //www.youtube.com/embed/CcH3kDBWVBk?feature=shared
-WebFrame_34F374B7_062B_2769_415B_23BC02FFE8C4_mobile.url = //www.youtube.com/embed/CcH3kDBWVBk?feature=shared
-WebFrame_4EFFC31A_026F_215A_4155_CB3F2FD50A70_mobile.url = //www.youtube.com/embed/CcH3kDBWVBk?feature=shared
-WebFrame_34F0A4B0_062B_2766_4177_F0B29DC4DE22_mobile.url = //www.youtube.com/embed/CcH3kDBWVBk?feature=shared
+WebFrame_4350A7E9_0269_20E6_4189_78D70DC7DA96_mobile.url = //www.youtube.com/embed/CcH3kDBWVBk?feature=shared
 WebFrame_434AB7F9_0269_20E6_4174_594EBA825F5B_mobile.url = //www.youtube.com/embed/CcH3kDBWVBk?feature=shared
+WebFrame_4EF87328_026F_2166_4164_49B4DFB99C30_mobile.url = //www.youtube.com/embed/CcH3kDBWVBk?feature=shared
+WebFrame_4EFFC31A_026F_215A_4155_CB3F2FD50A70_mobile.url = //www.youtube.com/embed/CcH3kDBWVBk?feature=shared
+WebFrame_4353E7F2_0269_20EA_417F_BF7BAF6F51E4_mobile.url = //www.youtube.com/embed/CcH3kDBWVBk?feature=shared
 WebFrame_3002D29E_061A_E35B_4158_7F571E6F597F_mobile.url = //www.youtube.com/embed/Fw6Gg9prtJ8
 WebFrame_32991957_0667_212A_4188_62DC73D5FB2F.url = //www.youtube.com/embed/Gzy7DB6uybk
 WebFrame_325FE8BB_0667_2F5A_414E_2385C88EFBD6_mobile.url = //www.youtube.com/embed/Gzy7DB6uybk
-WebFrame_29874185_0639_612E_417C_DEE497C90198_mobile.url = //www.youtube.com/embed/KY_x6bb8ImQ?si=8U9Hb3Xat_CYP01F
 WebFrame_31C3A478_067B_27E7_4189_EC17CB4FD546.url = //www.youtube.com/embed/KY_x6bb8ImQ?si=8U9Hb3Xat_CYP01F
+WebFrame_29874185_0639_612E_417C_DEE497C90198_mobile.url = //www.youtube.com/embed/KY_x6bb8ImQ?si=8U9Hb3Xat_CYP01F
 WebFrame_3FE99DC5_05E9_212E_4181_088C7F7C8D9A.url = //www.youtube.com/embed/KY_x6bb8ImQ?si=8U9Hb3Xat_CYP01F
-WebFrame_34EC14C6_062B_272B_4182_394591A3021C_mobile.url = //www.youtube.com/embed/LtLgUgbLc1E?si=gPRSnoOOdvISrrY0
 WebFrame_012C6055_1B16_9E46_419D_BAB1F7AC891E.url = //www.youtube.com/embed/LtLgUgbLc1E?si=gPRSnoOOdvISrrY0
+WebFrame_34EC14C6_062B_272B_4182_394591A3021C_mobile.url = //www.youtube.com/embed/LtLgUgbLc1E?si=gPRSnoOOdvISrrY0
 WebFrame_4DB9436A_0279_61FA_418C_EAE62746038C_mobile.url = //www.youtube.com/embed/MMP385TLkhc
 WebFrame_4A29D6E6_0239_20EA_4183_129A33EA14CF.url = //www.youtube.com/embed/MMP385TLkhc
-WebFrame_540E0AB9_021B_E359_4157_C81AA2E1010D.url = //www.youtube.com/embed/OM8Vo_85lBU?si=LFn3MXdMwQqq5Id9
 WebFrame_4AA12EFF_022B_60D9_4181_009E7BDB0333_mobile.url = //www.youtube.com/embed/OM8Vo_85lBU?si=LFn3MXdMwQqq5Id9
+WebFrame_540E0AB9_021B_E359_4157_C81AA2E1010D.url = //www.youtube.com/embed/OM8Vo_85lBU?si=LFn3MXdMwQqq5Id9
 WebFrame_4356E7FB_0269_20DA_4186_B63E4A535501_mobile.url = //www.youtube.com/embed/Wo3dLfXqA6M
 WebFrame_4A420374_0239_E1EE_4187_322458AFE987.url = //www.youtube.com/embed/Wo3dLfXqA6M
 WebFrame_37B0AE9D_061B_235E_4179_A8F7D419D35A_mobile.url = //www.youtube.com/embed/c-SZ-nFaDjE?si=gq_xft9Xi9B838tr
 WebFrame_2C04D318_067B_2126_4156_220355419810.url = //www.youtube.com/embed/c-SZ-nFaDjE?si=gq_xft9Xi9B838tr
 WebFrame_7897B6CF_6C54_3091_41C9_AF006492E8F1.url = //www.youtube.com/embed/e9DULWrbfbo
 WebFrame_30837032_0669_1F6A_4177_C75F076CB676_mobile.url = //www.youtube.com/embed/fhGVSVG6z9A
-PopupWebFrameBehaviour_3351B8D8_2757_3C55_41A6_0DDAA5BA622F.url = //www.youtube.com/embed/giT3kEAfRiY
-WebFrame_32A340A9_067F_1F79_417A_61416762A23B.url = //www.youtube.com/embed/hGIxJ5tWhVw?si=IGr5IFJjan8Qyk5D
 WebFrame_31C65A1B_061F_635A_418A_714904C6A506_mobile.url = //www.youtube.com/embed/hGIxJ5tWhVw?si=IGr5IFJjan8Qyk5D
-WebFrame_36A5C41B_0626_E759_418B_CF8BAB29B4ED_mobile.url = //www.youtube.com/embed/kGkFfBv1T7U
+WebFrame_32A340A9_067F_1F79_417A_61416762A23B.url = //www.youtube.com/embed/hGIxJ5tWhVw?si=IGr5IFJjan8Qyk5D
 WebFrame_3EB7088D_05EB_2F39_4181_221865A629DB.url = //www.youtube.com/embed/kGkFfBv1T7U
+WebFrame_36A5C41B_0626_E759_418B_CF8BAB29B4ED_mobile.url = //www.youtube.com/embed/kGkFfBv1T7U
 WebFrame_57A6EAB7_0229_236A_415B_111F4680FD50.url = //www.youtube.com/embed/mFOmEuhBmRc?si=HSDfqoydK-e8YbPP
 WebFrame_486ADB88_0219_6126_418B_6442A0448BBA_mobile.url = //www.youtube.com/embed/mFOmEuhBmRc?si=HSDfqoydK-e8YbPP
 WebFrame_54E1773C_0219_215E_4183_0CE5A0EE138E.url = //www.youtube.com/embed/mT8JpFkk_rY
@@ -178,8 +180,8 @@ WebFrame_288052A2_062B_636A_417F_7830FD954952.url = //www.youtube.com/embed/o83E
 WebFrame_28E49DA5_0627_616E_4171_6672036B5D06_mobile.url = //www.youtube.com/embed/o83EG4W4ACY
 WebFrame_4EFC4331_026F_2166_4185_6DB5C373DCBB_mobile.url = //www.youtube.com/embed/snshG7739LQ
 WebFrame_56C2DEE5_023B_60EE_4179_A5F862B15920.url = //www.youtube.com/embed/snshG7739LQ
-WebFrame_4F97BF6F_0269_21FA_418D_54F22CCF1D76_mobile.url = //www.youtube.com/embed/tsXDTiRpbsg?si=PBb4pGU0QAZ8dyLU
 WebFrame_4BE2EE6E_0229_E3FA_4179_25E0B65A0B11.url = //www.youtube.com/embed/tsXDTiRpbsg?si=PBb4pGU0QAZ8dyLU
+WebFrame_4F97BF6F_0269_21FA_418D_54F22CCF1D76_mobile.url = //www.youtube.com/embed/tsXDTiRpbsg?si=PBb4pGU0QAZ8dyLU
 WebFrame_37E9D1A1_062F_2169_4178_DF8642CCD52F_mobile.url = //www.youtube.com/embed/y1_65tAAgWw
 WebFrame_3BE25C29_05E9_2766_4176_98BBA24EA27B.url = //www.youtube.com/embed/y1_65tAAgWw
 WebFrame_2EBA3CB0_06E9_2766_417E_BB7326F2EF5E.url = //www.youtube.com/embed/XisyubmlWJo?v=XisyubmlWJo&si=0qfQQGIg7rWoUU0v
@@ -228,9 +230,22 @@ audiores_14B52C46_04C0_F5F5_416C_A68E407B56D4.mp3Url = media/audio_145FB31E_04C0
 audiores_14B52C46_04C0_F5F5_416C_A68E407B56D4.mp3Url = media/audio_145FB31E_04C0_7395_415E_455115D3E6CC_en.mp3
 audiores_14B52C46_04C0_F5F5_416C_A68E407B56D4.mp3Url = media/audio_145FB31E_04C0_7395_415E_455115D3E6CC_en.mp3
 audiores_14B52C46_04C0_F5F5_416C_A68E407B56D4.mp3Url = media/audio_145FB31E_04C0_7395_415E_455115D3E6CC_en.mp3
-audiores_5E401BFA_02E6_E0DA_4187_61C9EF745196.mp3Url = media/audio_5CBE1167_02E7_21EA_4124_68624E93C240_en.mp3
 
 ### Audio Subtitles
+
+### Image
+imlevel_6DEEE693_2753_74DB_41A4_25F6F4186BB6.url = media/popup_60D5A073_2753_2C54_41C0_A4F43235B98B_en_0_0.webp
+imlevel_6DEEF693_2753_74DB_41B5_AA4616B052A6.url = media/popup_60D5A073_2753_2C54_41C0_A4F43235B98B_en_0_1.webp
+imlevel_6DEE8694_2753_74DD_41B7_AD9C10BC9540.url = media/popup_60D5A073_2753_2C54_41C0_A4F43235B98B_en_0_2.webp
+imlevel_6DEE9694_2753_74DD_41B9_09321035F844.url = media/popup_60D5A073_2753_2C54_41C0_A4F43235B98B_en_0_3.webp
+imlevel_6DEEA694_2753_74DD_41A7_BA95FD28E91E.url = media/popup_60D5A073_2753_2C54_41C0_A4F43235B98B_en_0_4.webp
+imlevel_6DE9E6B8_2753_74D4_4193_C802BC6FDFFC.url = media/popup_61AA916F_2750_EC4C_41B1_E6BD478B7646_en_0_0.webp
+imlevel_6DE9F6B8_2753_74D4_41C2_E50439B21E84.url = media/popup_61AA916F_2750_EC4C_41B1_E6BD478B7646_en_0_1.webp
+imlevel_6DE9B6B8_2753_74D4_41C2_E602C7128964.url = media/popup_61AA916F_2750_EC4C_41B1_E6BD478B7646_en_0_2.webp
+imlevel_6DE966B8_2753_74D4_41B7_81A70F8A4DA7.url = media/popup_61AA916F_2750_EC4C_41B1_E6BD478B7646_en_0_3.webp
+imlevel_6DE976B8_2753_74D4_41C0_2829E803E345.url = media/popup_61AA916F_2750_EC4C_41B1_E6BD478B7646_en_0_4.webp
+
+### Popup Image
 
 ### Title
 panorama_29F267F5_277F_145F_4194_D108565DE8B5.label = 360_Booth_01
@@ -619,8 +634,8 @@ HTMLText_31C4947F_067B_27D9_4174_3757E72D8F72.html = <div style="text-align:left
 HTMLText_4A490379_0239_E1E6_418A_58AB50EC1B06.html = <div style="text-align:left; color:#000; "><DIV STYLE="text-align:justify;font-size:16px;"><SPAN STYLE="display:inline-block; letter-spacing:0px; white-space:pre-line;color:#000000;font-family:Arial, Helvetica, sans-serif;"><SPAN STYLE="color:#333333;font-size:16px;">Wujud kepedulian nyata dalam mencegah stunting di Kota Bandung! Kelurahan Nyengseret, Kecamatan Astana Anyar menghadirkan inovasi EMPATI (Edukasi, Monitoring, dan Pangan Atasi Balita Stunting), Program ini berfokus pada, Edukasi pola asuh &amp; gizi seimbang, Monitoring pertumbuhan balita secara berkala, Pangan bergizi bagi anak &amp; keluarga berisiko.</SPAN></SPAN></DIV></div>
 HTMLText_106E943A_09B0_613E_419C_E853C938E8A8.html = <div style="text-align:left; color:#000; "><DIV STYLE="text-align:justify;font-size:16px;"><SPAN STYLE="display:inline-block; letter-spacing:0px; white-space:pre-line;color:#000000;font-family:Arial, Helvetica, sans-serif;"><SPAN STYLE="color:#333333;font-size:16px;">Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Donec quam felis, ultricies nec, pellentesque eu, pretium quis, sem. Nulla consequat massa quis enim. Donec pede justo, fringilla vel, aliquet nec, vulputate eget, arcu. In enim justo, rhoncus ut, imperdiet a, venenatis vitae, justo. Nullam dictum felis eu pede mollis pretium. Integer tincidunt. Cras dapibus. Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Donec quam felis, ultricies nec, pellentesque eu, pretium quis, sem. Nulla consequat massa quis enim. Donec pede justo, fringilla vel, aliquet nec, vulputate eget, arcu. In enim justo, rhoncus ut, imperdiet a, venenatis vitae, justo. Nullam dictum felis eu pede mollis pretium. Integer tincidunt. Cras dapibus. </SPAN></SPAN></DIV></div>
 HTMLText_106E943A_09B0_613E_419C_E853C938E8A8_mobile.html = <div style="text-align:left; color:#000; "><DIV STYLE="text-align:justify;font-size:12px;"><SPAN STYLE="display:inline-block; letter-spacing:0px; white-space:pre-line;color:#000000;font-family:Arial, Helvetica, sans-serif;"><SPAN STYLE="color:#333333;font-size:12px;">Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Donec quam felis, ultricies nec, pellentesque eu, pretium quis, sem. Nulla consequat massa quis enim. Donec pede justo, fringilla vel, aliquet nec, vulputate eget, arcu. In enim justo, rhoncus ut, imperdiet a, venenatis vitae, justo. Nullam dictum felis eu pede mollis pretium. Integer tincidunt. Cras dapibus. Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Donec quam felis, ultricies nec, pellentesque eu, pretium quis, sem. Nulla consequat massa quis enim. Donec pede justo, fringilla vel, aliquet nec, vulputate eget, arcu. In enim justo, rhoncus ut, imperdiet a, venenatis vitae, justo. Nullam dictum felis eu pede mollis pretium. Integer tincidunt. Cras dapibus. </SPAN></SPAN></DIV></div>
-HTMLText_497F961C_E9F9_0BCE_41DC_F5016FCEE686_mobile.html = <div style="text-align:left; color:#000; "><DIV STYLE="text-align:left;font-size:6.923076923076926vh;"><SPAN STYLE="display:inline-block; letter-spacing:0vh; white-space:pre-wrap;color:#000000;font-family:Arial, Helvetica, sans-serif;"><SPAN STYLE="color:#04a3e1;font-size:6.92vh;font-family:'Bebas Neue Bold';">___</SPAN></SPAN></DIV><p STYLE="margin:0; line-height:2.05vh;"><BR STYLE="display:inline-block; letter-spacing:0vh; white-space:pre-wrap;color:#000000;font-size:1.09vh;font-family:Arial, Helvetica, sans-serif;"/></p><DIV STYLE="text-align:left;font-size:3.205128205128206vh;"><SPAN STYLE="display:inline-block; letter-spacing:0vh; white-space:pre-wrap;color:#000000;font-family:Arial, Helvetica, sans-serif;"><SPAN STYLE="font-size:3.21vh;font-family:'Bebas Neue Bold';"><B>KIJB Virtual Space</B></SPAN></SPAN></DIV><p STYLE="margin:0; line-height:2.05vh;"><BR STYLE="display:inline-block; letter-spacing:0vh; white-space:pre-wrap;color:#000000;font-size:1.09vh;font-family:Arial, Helvetica, sans-serif;"/></p><DIV STYLE="text-align:left;font-size:2.564102564102563vh;"><SPAN STYLE="display:inline-block; letter-spacing:0vh; white-space:pre-wrap;color:#000000;font-family:Arial, Helvetica, sans-serif;"><SPAN STYLE="font-size:2.56vh;font-family:'Bebas Neue Bold';">Kalian dapat mengetahui lebih lanjut mengenai kegiatan KIJB 2026 dengan membaca KIJB 2026 Playbook</SPAN></SPAN></DIV></div>
-HTMLText_6C6CEA98_E9AB_38D6_41DA_3DC59629B338.html = <div style="text-align:left; color:#000; "><DIV STYLE="text-align:left;font-size:7.830000000000003vh;"><SPAN STYLE="display:inline-block; letter-spacing:0vh; white-space:pre-wrap;color:#000000;font-family:Arial, Helvetica, sans-serif;"><SPAN STYLE="color:#04a3e1;font-size:7.83vh;font-family:'Bebas Neue Bold';">___</SPAN></SPAN></DIV><p STYLE="margin:0; line-height:1.74vh;"><BR STYLE="display:inline-block; letter-spacing:0vh; white-space:pre-wrap;color:#000000;font-size:1.09vh;font-family:Arial, Helvetica, sans-serif;"/></p><DIV STYLE="text-align:left;font-size:5.512679162072768vh;"><SPAN STYLE="display:inline-block; letter-spacing:0vh; white-space:pre-wrap;color:#000000;font-family:Arial, Helvetica, sans-serif;"><SPAN STYLE="font-size:5.51vh;font-family:'Bebas Neue Bold';"><B>KIJB Virtual Space</B></SPAN></SPAN></DIV><p STYLE="margin:0; line-height:5.51vh;"><BR STYLE="display:inline-block; letter-spacing:0vh; white-space:pre-wrap;color:#000000;font-size:1.09vh;font-family:Arial, Helvetica, sans-serif;"/></p><DIV STYLE="text-align:left;font-size:3.183791606367582vh;"><SPAN STYLE="display:inline-block; letter-spacing:0vh; white-space:pre-wrap;color:#000000;font-family:Arial, Helvetica, sans-serif;"><SPAN STYLE="font-size:3.18vh;font-family:'Bebas Neue Bold';">Kalian dapat mengetahui lebih lanjut mengenai kegiatan KIJB 2026 dengan membaca KIJB 2026 Playbook</SPAN></SPAN></DIV></div>
+HTMLText_497F961C_E9F9_0BCE_41DC_F5016FCEE686_mobile.html = <div style="text-align:left; color:#000; "><DIV STYLE="text-align:left;font-size:6.923076923076926vh;"><SPAN STYLE="display:inline-block; letter-spacing:0vh; white-space:pre-wrap;color:#000000;font-family:Arial, Helvetica, sans-serif;"><SPAN STYLE="color:#04a3e1;font-size:6.92vh;font-family:'Bebas Neue Bold';">___</SPAN></SPAN></DIV><p STYLE="margin:0; line-height:2.05vh;"><BR STYLE="display:inline-block; letter-spacing:0vh; white-space:pre-wrap;color:#000000;font-size:1.09vh;font-family:Arial, Helvetica, sans-serif;"/></p><DIV STYLE="text-align:left;font-size:3.205128205128206vh;"><SPAN STYLE="display:inline-block; letter-spacing:0vh; white-space:pre-wrap;color:#000000;font-family:Arial, Helvetica, sans-serif;"><SPAN STYLE="font-size:3.21vh;font-family:'Bebas Neue Bold';"><B>RUMAH INOVASI JAWA BARAT</B></SPAN></SPAN></DIV><p STYLE="margin:0; line-height:2.05vh;"><BR STYLE="display:inline-block; letter-spacing:0vh; white-space:pre-wrap;color:#000000;font-size:1.09vh;font-family:Arial, Helvetica, sans-serif;"/></p><DIV STYLE="text-align:left;font-size:2.564102564102563vh;"><SPAN STYLE="display:inline-block; letter-spacing:0vh; white-space:pre-wrap;color:#000000;font-family:Arial, Helvetica, sans-serif;"><SPAN STYLE="font-size:2.56vh;font-family:'Bebas Neue Bold';">Selamat datang di Rumah Inovasi Jawa Barat, sebagai tempat apresiasi untuk para pegiat inovasi di lingkungan Jawa Barat. Playbook</SPAN></SPAN></DIV></div>
+HTMLText_6C6CEA98_E9AB_38D6_41DA_3DC59629B338.html = <div style="text-align:left; color:#000; "><DIV STYLE="text-align:left;font-size:7.830000000000003vh;"><SPAN STYLE="display:inline-block; letter-spacing:0vh; white-space:pre-wrap;color:#000000;font-family:Arial, Helvetica, sans-serif;"><SPAN STYLE="color:#04a3e1;font-size:7.83vh;font-family:'Bebas Neue Bold';">___</SPAN></SPAN></DIV><p STYLE="margin:0; line-height:1.74vh;"><BR STYLE="display:inline-block; letter-spacing:0vh; white-space:pre-wrap;color:#000000;font-size:1.09vh;font-family:Arial, Helvetica, sans-serif;"/></p><DIV STYLE="text-align:left;font-size:5.512679162072768vh;"><SPAN STYLE="display:inline-block; letter-spacing:0vh; white-space:pre-wrap;color:#000000;font-family:Arial, Helvetica, sans-serif;"><SPAN STYLE="font-size:5.51vh;font-family:'Bebas Neue Bold';"><B>RUMAH INOVASI JAWA BARAT</B></SPAN></SPAN></DIV><p STYLE="margin:0; line-height:5.51vh;"><BR STYLE="display:inline-block; letter-spacing:0vh; white-space:pre-wrap;color:#000000;font-size:1.09vh;font-family:Arial, Helvetica, sans-serif;"/></p><DIV STYLE="text-align:left;font-size:3.183791606367582vh;"><SPAN STYLE="display:inline-block; letter-spacing:0vh; white-space:pre-wrap;color:#000000;font-family:Arial, Helvetica, sans-serif;"><SPAN STYLE="font-size:3.18vh;font-family:'Bebas Neue Bold';">Selamat datang di Rumah Inovasi Jawa Barat, sebagai tempat apresiasi untuk para pegiat inovasi di lingkungan Jawa Barat.</SPAN></SPAN></DIV></div>
 HTMLText_996C1634_E957_0BDE_41D5_0614CE92204C.html = <div style="text-align:left; color:#000; "><p STYLE="margin:0; line-height:37px;"><BR STYLE="display:inline-block; letter-spacing:0px; white-space:pre-wrap;color:#000000;font-size:12px;font-family:Arial, Helvetica, sans-serif;"/></p><DIV STYLE="text-align:left;font-size:37px;"><SPAN STYLE="display:inline-block; letter-spacing:0px; white-space:pre-wrap;color:#000000;font-family:Arial, Helvetica, sans-serif;"><SPAN STYLE="font-size:37px;"><B>Announcement</B></SPAN></SPAN></DIV><DIV STYLE="text-align:left;font-size:22px;"><SPAN STYLE="display:inline-block; letter-spacing:0px; white-space:pre-wrap;color:#000000;font-family:Arial, Helvetica, sans-serif;"><SPAN STYLE="font-size:22px;"><B>Galeri Closed</B></SPAN></SPAN></DIV><p STYLE="margin:0; line-height:12px;"><BR STYLE="display:inline-block; letter-spacing:0px; white-space:pre-wrap;color:#000000;font-size:12px;font-family:Arial, Helvetica, sans-serif;"/></p><DIV STYLE="text-align:left;font-size:16px;"><SPAN STYLE="display:inline-block; letter-spacing:0px; white-space:pre-wrap;color:#000000;font-family:Arial, Helvetica, sans-serif;"><SPAN STYLE="color:#333333;font-size:16px;">Akses galeri akan dibuka setelah terpilih 30 inovasi terbaik dari setiap kategori</SPAN></SPAN></DIV></div>
 HTMLText_996C1634_E957_0BDE_41D5_0614CE92204C_mobile.html = <div style="text-align:left; color:#000; "><DIV STYLE="text-align:left;font-size:22px;"><SPAN STYLE="display:inline-block; letter-spacing:0px; white-space:pre-wrap;color:#000000;font-family:Arial, Helvetica, sans-serif;"><SPAN STYLE="font-size:22px;"><B>Announcement</B></SPAN></SPAN></DIV><DIV STYLE="text-align:left;font-size:16px;"><SPAN STYLE="display:inline-block; letter-spacing:0px; white-space:pre-wrap;color:#000000;font-family:Arial, Helvetica, sans-serif;"><SPAN STYLE="font-size:16px;">Galeri Closed</SPAN></SPAN></DIV><p STYLE="margin:0; line-height:6px;"><BR STYLE="display:inline-block; letter-spacing:0px; white-space:pre-wrap;color:#000000;font-size:6px;font-family:Arial, Helvetica, sans-serif;"/></p><DIV STYLE="text-align:left;font-size:12px;"><SPAN STYLE="display:inline-block; letter-spacing:0px; white-space:pre-wrap;color:#000000;font-family:Arial, Helvetica, sans-serif;"><SPAN STYLE="color:#333333;font-size:12px;">Akses galeri akan dibuka setelah terpilih 30 inovasi terbaik dari setiap kategori</SPAN></SPAN></DIV></div>
 
@@ -629,4 +644,4 @@ HTMLText_996C1634_E957_0BDE_41D5_0614CE92204C_mobile.html = <div style="text-ali
 ### Description
 
 ### Title
-tour.name = KIJB-2025 (Duplicated) (Duplicated)
+tour.name = KIJB 2026

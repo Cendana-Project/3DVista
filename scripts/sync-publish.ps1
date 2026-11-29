@@ -35,24 +35,40 @@ if (-not (Test-Path $indexHtm)) {
 }
 
 $htmContent = Get-Content $indexHtm -Raw -Encoding UTF8
-$htmUpdated = $htmContent -replace 'KIJB-2025(?:\s*\(Duplicated\))+', 'KIJB-2025'
+$htmUpdated = $htmContent -replace 'KIJB[-\s]*2025(?:\s*\(Duplicated\))*', 'KIJB 2026' -replace 'KIJB[-\s]*2026(?:\s*\(Duplicated\))+', 'KIJB 2026'
+if ($htmUpdated -notmatch 'custom\.css') {
+    $htmUpdated = $htmUpdated -replace '</head>', "    <link rel=`"stylesheet`" href=`"custom.css?v=20261129s`"/>`r`n    <script defer src=`"custom.js?v=20261129s`"></script>`r`n</head>"
+}
 if ($htmUpdated -ne $htmContent) {
     [System.IO.File]::WriteAllText($indexHtm, $htmUpdated, (New-Object System.Text.UTF8Encoding($false)))
-    Write-Host "Membersihkan suffix (Duplicated) di public\Vista\index.htm"
+    Write-Host "Menyeragamkan judul KIJB 2026 dan custom.css/js di public\Vista\index.htm"
 }
 
 $indexHtml = Join-Path $vistaDir 'index.html'
-if ((Test-Path $indexHtml) -and ($htmUpdated -match 'script\.js\?v=(\d+)')) {
-    $ver = $Matches[1]
+if (Test-Path $indexHtml) {
     $htmlContent = Get-Content $indexHtml -Raw -Encoding UTF8
-    $htmlUpdated = $htmlContent -replace '\?v=\d+', "?v=$ver"
+    $htmlUpdated = $htmlContent -replace 'KIJB[-\s]*2025(?:\s*\(Duplicated\))*', 'KIJB 2026' -replace 'KIJB[-\s]*2026(?:\s*\(Duplicated\))+', 'KIJB 2026'
+    if ($htmUpdated -match 'script\.js\?v=(\d+)') {
+        $ver = $Matches[1]
+        $htmlUpdated = $htmlUpdated -replace '(?<!custom\.(?:css|js))\?v=\d+', "?v=$ver"
+    }
     if ($htmUpdated -match 'media/(panorama_[^/]+)/') {
         $pano = $Matches[1]
         $htmlUpdated = $htmlUpdated -replace 'media/panorama_[^/]+/', "media/$pano/"
     }
     if ($htmlUpdated -ne $htmlContent) {
         [System.IO.File]::WriteAllText($indexHtml, $htmlUpdated, (New-Object System.Text.UTF8Encoding($false)))
-        Write-Host "Menyamakan ?v=$ver dan preload panorama di public\Vista\index.html"
+        Write-Host "Menyamakan judul KIJB 2026, ?v=$ver, dan preload panorama di public\Vista\index.html"
+    }
+}
+
+$localeEn = Join-Path $vistaDir 'locale\en.txt'
+if (Test-Path $localeEn) {
+    $enContent = Get-Content $localeEn -Raw -Encoding UTF8
+    $enUpdated = $enContent -replace '(?m)^tour\.name\s*=[^\r\n]*', 'tour.name = KIJB 2026'
+    if ($enUpdated -ne $enContent) {
+        [System.IO.File]::WriteAllText($localeEn, $enUpdated, (New-Object System.Text.UTF8Encoding($false)))
+        Write-Host "Menyeragamkan tour.name menjadi KIJB 2026 di public\Vista\locale\en.txt"
     }
 }
 
