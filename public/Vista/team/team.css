@@ -224,7 +224,6 @@ h1 {
 .btn {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
   min-height: 44px;
   padding: 0 16px;
   border: 1px solid transparent;
@@ -242,7 +241,6 @@ h1 {
 .btn.secondary { background: rgba(255, 255, 255, 0.8); border-color: var(--line); color: var(--navy); }
 .btn.secondary:hover { background: #fff; }
 .btn:active { transform: scale(0.97); }
-.btn svg { flex: none; }
 
 /* Placeholder in the right pane before anything is picked (desktop only). */
 .placeholder {

@@ -52,35 +52,6 @@
     return el;
   }
 
-  function svg(d, size, stroke) {
-    var ns = 'http://www.w3.org/2000/svg';
-    var s = document.createElementNS(ns, 'svg');
-    s.setAttribute('viewBox', '0 0 24 24');
-    s.setAttribute('width', size || 18);
-    s.setAttribute('height', size || 18);
-    s.setAttribute('aria-hidden', 'true');
-    var p = document.createElementNS(ns, 'path');
-    p.setAttribute('d', d);
-    if (stroke) {
-      p.setAttribute('fill', 'none');
-      p.setAttribute('stroke', 'currentColor');
-      p.setAttribute('stroke-width', '2.2');
-      p.setAttribute('stroke-linecap', 'round');
-      p.setAttribute('stroke-linejoin', 'round');
-    } else {
-      p.setAttribute('fill', 'currentColor');
-    }
-    s.appendChild(p);
-    return s;
-  }
-
-  var ICON = {
-    pdf: 'M6 2h8l6 6v14H6V2zm7 1.5V9h5.5L13 3.5zM8 13h8v1.6H8V13zm0 3.2h8v1.6H8v-1.6z',
-    play: 'M8 5v14l11-7L8 5z',
-    insta: 'M7 2h10a5 5 0 015 5v10a5 5 0 01-5 5H7a5 5 0 01-5-5V7a5 5 0 015-5zm0 2a3 3 0 00-3 3v10a3 3 0 003 3h10a3 3 0 003-3V7a3 3 0 00-3-3H7zm5 3.5A4.5 4.5 0 1112 16.5 4.5 4.5 0 0112 7.5zm0 2A2.5 2.5 0 1012 14.5 2.5 2.5 0 0012 9.5zM17.2 6a1.1 1.1 0 110 2.2 1.1 1.1 0 010-2.2z',
-    chev: 'M9 6l6 6-6 6'
-  };
-
   function safeUrl(u) {
     if (typeof u !== 'string' || !u.trim()) return null; // empty field: no button
     try {
@@ -130,12 +101,12 @@
 
     var actions = h('div', { class: 'actions' });
     if (item.pdf && /^pdf\/[a-z0-9-]+\.pdf$/.test(item.pdf)) {
-      actions.appendChild(h('a', { class: 'btn', href: item.pdf, target: '_blank', rel: 'noopener' }, [svg(ICON.pdf), 'Lihat dokumen']));
+      actions.appendChild(h('a', { class: 'btn', href: item.pdf, target: '_blank', rel: 'noopener' }, ['Lihat dokumen']));
     }
     var yt = safeUrl(item.video);
-    if (yt) actions.appendChild(h('a', { class: 'btn secondary', href: yt, target: '_blank', rel: 'noopener noreferrer' }, [svg(ICON.play), 'YouTube']));
+    if (yt) actions.appendChild(h('a', { class: 'btn secondary', href: yt, target: '_blank', rel: 'noopener noreferrer' }, ['YouTube']));
     var ig = safeUrl(item.instagram);
-    if (ig) actions.appendChild(h('a', { class: 'btn secondary', href: ig, target: '_blank', rel: 'noopener noreferrer' }, [svg(ICON.insta), 'Instagram']));
+    if (ig) actions.appendChild(h('a', { class: 'btn secondary', href: ig, target: '_blank', rel: 'noopener noreferrer' }, ['Instagram']));
     if (actions.children.length) panel.appendChild(actions);
     return panel;
   }
