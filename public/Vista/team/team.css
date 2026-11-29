@@ -197,7 +197,7 @@ h1 {
 .list .detail { margin-top: 2px; }
 
 .detail h2 {
-  margin: 8px 0 4px;
+  margin: 0 0 4px;
   font-size: 18px;
   font-weight: 700;
   line-height: 1.35;
@@ -208,19 +208,6 @@ h1 {
 .detail .org { color: var(--muted); font-size: 13.5px; }
 .detail .desc { white-space: pre-line; line-height: 1.65; }
 .detail .empty { color: var(--muted); font-size: 13.5px; }
-
-.tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 3px 10px;
-  border-radius: 999px;
-  background: var(--sky-tint);
-  color: var(--navy);
-  font-size: 11.5px;
-  font-weight: 600;
-}
-.tag::before { content: ""; width: 6px; height: 6px; border-radius: 999px; background: var(--green); }
 
 .video {
   position: relative;

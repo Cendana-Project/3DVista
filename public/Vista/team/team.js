@@ -109,7 +109,6 @@
   function buildDetail(cat, item) {
     var vid = youtubeId(item.video);
     var panel = h('section', { class: 'detail glass', 'aria-label': item.short || item.title }, [
-      h('span', { class: 'tag', text: cat.name }),
       h('h2', { text: item.title })
     ]);
     if (item.org) panel.appendChild(h('p', { class: 'org', text: item.org }));
