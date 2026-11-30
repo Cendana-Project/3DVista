@@ -66,9 +66,10 @@ $localeEn = Join-Path $vistaDir 'locale\en.txt'
 if (Test-Path $localeEn) {
     $enContent = Get-Content $localeEn -Raw -Encoding UTF8
     $enUpdated = $enContent -replace '(?m)^tour\.name\s*=[^\r\n]*', 'tour.name = KIJB 2026'
+    $enUpdated = $enUpdated -replace '(?m)^(WebFrame_[^\r\n]*\.url\s*=\s*)(?:https?://[^/\s]+/)?(document/[^\r\n#?]+\.pdf)(?:[^\r\n]*)?$', '$1lib/pdfjs/web/viewer.html?file=../../../$2#page=1&zoom=page-width&pagemode=none'
     if ($enUpdated -ne $enContent) {
         [System.IO.File]::WriteAllText($localeEn, $enUpdated, (New-Object System.Text.UTF8Encoding($false)))
-        Write-Host "Menyeragamkan tour.name menjadi KIJB 2026 di public\Vista\locale\en.txt"
+        Write-Host "Menyeragamkan tour.name menjadi KIJB 2026 dan PDF WebFrame di public\Vista\locale\en.txt"
     }
 }
 

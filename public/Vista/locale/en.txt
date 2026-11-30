@@ -13,8 +13,8 @@ PopupWebFrameBehaviour_11210170_0A7C_11EF_4181_720C1D445F3D.url = https://docs.g
 PopupWebFrameBehaviour_16313D7B_0A04_11D1_41A2_FDED37167612.url = https://docs.google.com/forms/d/e/1FAIpQLSc_u1qe2KPg_Iv92K0FBJaEGVY7NlVx2Ud8iRPTjB8CAEdrig/viewform?usp=dialog
 WebFrame_2E0880E1_063F_20E6_4145_99C206623D1A.url = https://drive.google.com/file/d/1Ss3gPykb3WEI3YOGs9-oh23kMhABNjYV/view?usp=sharing
 WebFrame_29E80443_063B_272A_4175_C8B43BA8A72B_mobile.url = https://drive.google.com/file/d/1Ss3gPykb3WEI3YOGs9-oh23kMhABNjYV/view?usp=sharing
-WebFrame_71765BB1_28D3_1CD4_41BB_34D54F7E2585_mobile.url = https://staging.kijbvirtualspace.com/document/Deskripsi_Bank_bjb_dan_Produk_Kolaborasi_PERSIB.pdf
-WebFrame_71765BB1_28D3_1CD4_41BB_34D54F7E2585.url = https://staging.kijbvirtualspace.com/document/Deskripsi_Bank_bjb_dan_Produk_Kolaborasi_PERSIB.pdf
+WebFrame_71765BB1_28D3_1CD4_41BB_34D54F7E2585_mobile.url = lib/pdfjs/web/viewer.html?file=../../../document/Deskripsi_Bank_bjb_dan_Produk_Kolaborasi_PERSIB.pdf#page=1&zoom=page-width&pagemode=none
+WebFrame_71765BB1_28D3_1CD4_41BB_34D54F7E2585.url = lib/pdfjs/web/viewer.html?file=../../../document/Deskripsi_Bank_bjb_dan_Produk_Kolaborasi_PERSIB.pdf#page=1&zoom=page-width&pagemode=none
 PopupWebFrameBehaviour_3085C02F_0669_1F7A_417A_D133FCF679E5.url = https://vote.kijbvirtualspace.com/alam
 PopupWebFrameBehaviour_788946F3_6C54_3071_41C4_C3DB5F43CB03.url = https://vote.kijbvirtualspace.com/alam
 PopupWebFrameBehaviour_300786ED_066F_20FE_4184_A7252BF0584C.url = https://vote.kijbvirtualspace.com/berseka
